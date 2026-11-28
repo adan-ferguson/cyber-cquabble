@@ -1,5 +1,6 @@
 import { CutsceneActor } from '#lib/scripts/cutscenes/cutsceneActor.ts'
 import { ManSprite } from '#lib/scripts/pixi/entities/manSprite.ts'
+import CoolRect from '#lib/scripts/utils/coolRect.ts'
 
 export class ManActor extends CutsceneActor {
 	sprite: ManSprite
@@ -7,6 +8,14 @@ export class ManActor extends CutsceneActor {
 		super()
 		this.sprite = new ManSprite()
 		this.addChild(this.sprite)
+	}
+	get bounds() {
+		return CoolRect.fromMidpointCoords({
+			x: this.x,
+			y: this.y,
+			width: 8,
+			height: 12,
+		})
 	}
 	run(speed: number) {
 		const dir = Math.sign(speed)

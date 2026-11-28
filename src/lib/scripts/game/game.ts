@@ -50,10 +50,7 @@ class Game {
 	static async load() {
 		return new Game()
 	}
-	constructor(
-		wave: number = 1,
-		private isTestMode = false,
-	) {
+	constructor(wave: number = 1) {
 		this.setWave(wave)
 		this.targetScore.addInterval(EXTRA_LIFE, () => {
 			SfxPlayer.play('extraLife')

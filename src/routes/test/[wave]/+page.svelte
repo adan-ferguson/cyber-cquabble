@@ -2,4 +2,4 @@
   import SvGame from '#lib/components/SvGame.svelte'
   const { data } = $props()
 </script>
-<SvGame wave={data.wave}></SvGame>
+<SvGame testProps={{ kind: 'wave', wave: data.wave }}></SvGame>

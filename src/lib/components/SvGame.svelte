@@ -1,7 +1,7 @@
 <script lang="ts">
   import {onMount} from 'svelte'
   import HudOverlay from '#lib/components/HudOverlay.svelte'
-  import type {GameController, ScreenPhase} from '#lib/scripts/gameController.ts'
+  import type {GameController, GameTestProps, ScreenPhase} from '#lib/scripts/gameController.ts'
   import TitleScreen from '#lib/components/TitleScreen.svelte'
   import WaveScreen from '#lib/components/WaveScreen.svelte'
   import PostWaveScreen from '#lib/components/PostWaveScreen.svelte'
@@ -13,14 +13,14 @@
   import CutsceneScreen from '#lib/components/CutsceneScreen.svelte'
   import PreWaveScreen from '#lib/components/PreWaveScreen.svelte'
 
-  const { wave }: { wave?: number | undefined } = $props()
+  const { testProps }: { testProps?: GameTestProps } = $props()
 
   let gc = $state<GameController>()
   let phase = $state<ScreenPhase>()
   let canvas: HTMLCanvasElement
 
   onMount(async () => {
-    gc = await initGame(canvas, wave)
+    gc = await initGame(canvas, testProps)
     phase = gc!.phase
     gc!.phaseChanged.listen(() => phase = gc!.phase)
   })

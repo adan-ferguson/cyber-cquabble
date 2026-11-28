@@ -5,10 +5,10 @@ import { getInputState } from '#lib/scripts/game/player/inputManager.ts'
 import { MainContainer } from '#lib/scripts/pixi/mainContainer.ts'
 import type { VfxAnimation } from '#lib/scripts/pixi/vfx/vfxAnimation.ts'
 import { FlyingTextController } from '#lib/scripts/sv/flyingTextController.svelte.ts'
-import { Cutscene, type CutsceneId } from '#lib/scripts/cutscenes/cutscene.ts'
+import Cutscene from '#lib/scripts/cutscenes/cutscene.ts'
 import { MusicPlayer } from '#lib/scripts/audio/musicPlayer.ts'
 import { GameOverController } from '#lib/scripts/gameOverController.ts'
-import { createCutscene } from '#lib/scripts/cutscenes/getCutsceneDef.ts'
+import { type CutsceneId, CutsceneRegistry } from '#lib/scripts/cutscenes/cutsceneRegistry.ts'
 
 export type PreWavePhase = {
 	kind: 'prewave'
@@ -58,6 +58,16 @@ export type ScreenPhase =
 	| AttractPhase
 	| CutscenePhase
 
+export type GameTestProps =
+	| {
+			kind: 'wave'
+			wave: number
+	  }
+	| {
+			kind: 'cutscene'
+			cutscene: CutsceneId
+	  }
+
 const SINGLE_LEVEL_TEST_MODE = false
 const SHOW_CUTSCENES = true
 
@@ -71,22 +81,24 @@ export class GameController {
 	private waveCleared = false
 	private mainContainer: MainContainer
 	#cutscene: Cutscene | undefined
-	static setup(app: Application, testWave?: number) {
-		return new GameController(app, testWave)
+	static setup(app: Application, testProps?: GameTestProps) {
+		return new GameController(app, testProps)
 	}
 	constructor(
 		private app: Application,
-		private testWave?: number,
+		private testProps?: GameTestProps,
 	) {
 		this.mainContainer = new MainContainer(this)
 		app.stage.addChild(this.mainContainer)
 		this.setupTicker(app)
-		if (this.isTestMode) {
-			this.startGame()
+		if (testProps?.kind === 'wave') {
+			this.startGame(testProps.wave)
+		} else if (testProps?.kind === 'cutscene') {
+			this.#showCutscene(testProps.cutscene)
 		}
 	}
 	get isTestMode() {
-		return this.testWave !== undefined
+		return this.testProps !== undefined
 	}
 	private setupTicker(app: Application) {
 		app.ticker.add((ticker) => {
@@ -108,8 +120,8 @@ export class GameController {
 			this.#cutscene?.update(delta)
 		})
 	}
-	startGame() {
-		const game = new Game(this.testWave, this.isTestMode)
+	startGame(wave: number = 1) {
+		const game = new Game(wave)
 		this.game = game
 		game.scoreAdded.listen((amount, pos) => {
 			if (pos) {
@@ -247,7 +259,7 @@ export class GameController {
 	}
 
 	async #showCutscene(id: CutsceneId) {
-		this.#cutscene = createCutscene(id)
+		this.#cutscene = CutsceneRegistry.create(id)
 		this.app.stage.addChild(this.#cutscene)
 		this.setScreenPhase({
 			kind: 'cutscene',

@@ -1,5 +1,6 @@
-import { Cutscene } from '#lib/scripts/cutscenes/cutscene.ts'
+import Cutscene from '#lib/scripts/cutscenes/cutscene.ts'
 import { ManActor } from '#lib/scripts/cutscenes/actors/manActor.ts'
+import { particlesAnimation } from '#lib/scripts/pixi/vfx/particlesAnimation.ts'
 
 export function cutsceneLoop1() {
 	const princess = createPrincessActor()
@@ -8,22 +9,25 @@ export function cutsceneLoop1() {
 	const cutscene = new Cutscene()
 	cutscene.timeline
 		.addThreshold(0, () => {
-			cutscene.addChild(princess, man)
 			princess.x = 200
 			princess.y = 0
 			princess.run(-4)
 			man.x = 0
 			man.y = 0
 			man.run(4)
+			cutscene.actorsLayer.addChild(princess, man)
 		})
 		.addThreshold(3, () => {
 			princess.stand()
 			man.stand()
 		})
-		.addThreshold(3.1, () => {
-			cutscene.addChild(redMan)
+		.addThreshold(3.5, () => {
+			princess.removeFromParent()
+			cutscene.vfxLayerFront.addAnimation(particlesAnimation(princess.bounds, 'hotpink', 2, 3))
+			redMan.x = princess.x
+			redMan.y = princess.y
+			cutscene.actorsLayer.addChild(redMan)
 		})
-
 	return cutscene
 }
 
