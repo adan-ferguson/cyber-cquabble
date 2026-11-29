@@ -69,7 +69,6 @@ export type GameTestProps =
 	  }
 
 const SINGLE_LEVEL_TEST_MODE = false
-const SHOW_CUTSCENES = true
 
 export class GameController {
 	public game: Game | undefined
@@ -94,7 +93,8 @@ export class GameController {
 		if (testProps?.kind === 'wave') {
 			this.startGame(testProps.wave)
 		} else if (testProps?.kind === 'cutscene') {
-			this.#showCutscene(testProps.cutscene)
+			this.#initGame(1)
+			this.#showCutsceneForever(testProps.cutscene)
 		}
 	}
 	get isTestMode() {
@@ -121,42 +121,7 @@ export class GameController {
 		})
 	}
 	startGame(wave: number = 1) {
-		const game = new Game(wave)
-		this.game = game
-		game.scoreAdded.listen((amount, pos) => {
-			if (pos) {
-				this.flyingTextController.addScore(amount, pos)
-			}
-		})
-		game.playerDied.listen(() => {
-			if (!game.lives) {
-				this.gameOver()
-			} else {
-				this.preWave()
-			}
-		})
-		game.waveCleared.listen((bonuses) => {
-			this.setScreenPhase({
-				kind: 'postwave',
-				wave: game.wave,
-				bonuses,
-			})
-			setTimeout(() => {
-				if (this.isTestMode && SINGLE_LEVEL_TEST_MODE) {
-					this.preWave()
-				} else if (!this.#tryShowCutscene()) {
-					this.nextWave()
-				}
-			}, 4000)
-		})
-		game.extraLifeGained.listen(() => {
-			this.flyingTextController.addText({
-				text: '1UP',
-				origin: game.level?.player.xy ?? { x: 0, y: 0 },
-				color: 'cyan',
-				duration: 2,
-			})
-		})
+		this.#initGame(wave)
 		this.preWave()
 	}
 	endGame() {
@@ -271,4 +236,48 @@ export class GameController {
 	}
 
 	#congratulations() {}
+
+	#initGame(wave = 1) {
+		const game = new Game(wave)
+		this.game = game
+		game.scoreAdded.listen((amount, pos) => {
+			if (pos) {
+				this.flyingTextController.addScore(amount, pos)
+			}
+		})
+		game.playerDied.listen(() => {
+			if (!game.lives) {
+				this.gameOver()
+			} else {
+				this.preWave()
+			}
+		})
+		game.waveCleared.listen((bonuses) => {
+			this.setScreenPhase({
+				kind: 'postwave',
+				wave: game.wave,
+				bonuses,
+			})
+			setTimeout(() => {
+				if (this.isTestMode && SINGLE_LEVEL_TEST_MODE) {
+					this.preWave()
+				} else if (!this.#tryShowCutscene()) {
+					this.nextWave()
+				}
+			}, 4000)
+		})
+		game.extraLifeGained.listen(() => {
+			this.flyingTextController.addText({
+				text: '1UP',
+				origin: game.level?.player.xy ?? { x: 0, y: 0 },
+				color: 'cyan',
+				duration: 2,
+			})
+		})
+	}
+	async #showCutsceneForever(cutscene: CutsceneId) {
+		while (true) {
+			await this.#showCutscene(cutscene)
+		}
+	}
 }
