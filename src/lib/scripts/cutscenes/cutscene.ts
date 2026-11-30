@@ -61,18 +61,6 @@ class Cutscene extends Container {
 			uuid: this.#currentText,
 		})
 	}
-	shootSpear() {
-		this.vfxLayerFront.addAnimation(
-			new VfxAnimation(
-				SpearSprite.create({
-					style: 'small',
-					tint: color,
-					origin: origin,
-				}),
-				{},
-			),
-		)
-	}
 	finish() {
 		if (this.#finished) {
 			throw 'Cutscene already finished'

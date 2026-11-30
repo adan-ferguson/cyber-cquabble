@@ -3,6 +3,8 @@ import { ManActor } from '#lib/scripts/cutscenes/actors/manActor.ts'
 import { particlesAnimation } from '#lib/scripts/pixi/vfx/particlesAnimation.ts'
 import type { GameController } from '#lib/scripts/gameController.ts'
 import { XY } from '#lib/scripts/utils/XY.ts'
+import { VfxAnimation } from '#lib/scripts/pixi/vfx/vfxAnimation.ts'
+import { SpearSprite } from '#lib/scripts/pixi/spearSprite.ts'
 
 export function cutsceneLoop1(gc: GameController) {
 	const princess = createPrincessActor()
@@ -13,10 +15,10 @@ export function cutsceneLoop1(gc: GameController) {
 		.add(0, () => {
 			princess.x = cutscene.width * 0.3
 			princess.y = 0
-			princess.run(-42)
+			princess.run(-30)
 			man.x = cutscene.width * -0.3
 			man.y = 0
-			man.run(42)
+			man.run(30)
 			cutscene.actorsLayer.addChild(princess, man)
 		})
 		.add(2, () => {
@@ -52,16 +54,29 @@ export function cutsceneLoop1(gc: GameController) {
 		.add(15.5, () => {
 			cutscene.clearText()
 			man.sprite.attack()
-			cutscene.shootSpear()
+			const origin = man.position
+			const spearSprite = SpearSprite.create({
+				style: 'small',
+				tint: 'cyan',
+				angle: 0,
+			})
+			cutscene.vfxLayerFront.addAnimation(
+				new VfxAnimation(spearSprite, {
+					duration: 2,
+					update({ time }) {
+						spearSprite.position = XY.sum(origin, XY.scale({ x: 1, y: 0 }, time * 64))
+					},
+				}),
+			)
 		})
-		.add(16.5, () => {
+		.add(16.1, () => {
 			redMan.jump(24)
 		})
 		.add(18, () => {
 			man.run(42)
 			redMan.run(42)
 		})
-		.add(24, () => {
+		.add(21, () => {
 			cutscene.finish()
 		})
 	return cutscene
