@@ -1,12 +1,12 @@
 import { Player } from '#lib/scripts/game/player/player.ts'
 import type { GameController } from '#lib/scripts/gameController.ts'
 import { particlesAnimation } from '#lib/scripts/pixi/vfx/particlesAnimation.ts'
-import { type AnimationDef, ManSprite } from '#lib/scripts/pixi/entities/manSprite.ts'
 import { VfxAnimation } from '#lib/scripts/pixi/vfx/vfxAnimation.ts'
 import { Graphics } from 'pixi.js'
 import { SfxPlayer } from '#lib/scripts/audio/sfxPlayer.ts'
 import { MusicPlayer } from '#lib/scripts/audio/musicPlayer.ts'
 import { GameEntityEl } from '#lib/scripts/pixi/entities/gameEntityEl.ts'
+import { type AnimationDef, ManSprite } from '#lib/scripts/pixi/manSprite.ts'
 
 type PlayerAnimationType =
 	'idle' | 'jump' | 'run' | 'fall' | 'attack' | 'crouch' | 'crouchMove' | 'crouchAttack'

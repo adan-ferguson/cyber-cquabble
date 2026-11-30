@@ -1,9 +1,10 @@
 import { CutsceneActor } from '#lib/scripts/cutscenes/cutsceneActor.ts'
-import { ManSprite } from '#lib/scripts/pixi/entities/manSprite.ts'
 import CoolRect from '#lib/scripts/utils/coolRect.ts'
+import { ManSprite } from '#lib/scripts/pixi/manSprite.ts'
 
 export class ManActor extends CutsceneActor {
 	sprite: ManSprite
+	#jumping = false
 	constructor() {
 		super()
 		this.sprite = new ManSprite()
@@ -17,14 +18,32 @@ export class ManActor extends CutsceneActor {
 			height: 12,
 		})
 	}
+	setFacing(facing: number) {
+		this.scale.set(facing > 0 ? 1 : -1, 1)
+	}
 	run(speed: number) {
 		const dir = Math.sign(speed)
-		this.scale.set(dir, 1)
+		this.setFacing(dir)
 		this.velocity = { x: speed, y: 0 }
 		this.sprite.run()
 	}
 	stand() {
 		this.velocity = { x: 0, y: 0 }
 		this.sprite.stand()
+	}
+	jump(xVel: number) {
+		this.velocity = { x: xVel, y: -48 }
+		this.accel = { x: 0, y: 96 }
+		this.sprite.jump()
+		this.#jumping = true
+	}
+	override update(delta: number) {
+		if (this.#jumping && this.velocity.y > 0 && this.y > 0) {
+			this.#jumping = false
+			this.sprite.stand()
+			this.velocity = { x: 0, y: 0 }
+			this.accel = { x: 0, y: 0 }
+		}
+		super.update(delta)
 	}
 }

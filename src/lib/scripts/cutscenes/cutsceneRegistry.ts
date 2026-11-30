@@ -5,11 +5,12 @@ import { cutsceneLoop3Worst } from '#lib/scripts/cutscenes/defs/cutsceneLoop3Wor
 import { cutsceneLoop3AllTreasures } from '#lib/scripts/cutscenes/defs/cutsceneLoop3AllTreasures.ts'
 import { cutsceneLoop3NoContinues } from '#lib/scripts/cutscenes/defs/cutsceneLoop3NoContinues.ts'
 import { cutsceneLoop3Best } from '#lib/scripts/cutscenes/defs/cutsceneLoop3Best.ts'
+import type { GameController } from '#lib/scripts/gameController.ts'
 
 export type CutsceneId =
 	'loop1' | 'loop2' | 'loop3_worst' | 'loop3_all_treasures' | 'loop3_no_continues' | 'loop3_best'
 
-const CUTSCENE_MAP: Record<CutsceneId, () => Cutscene> = {
+const CUTSCENE_MAP: Record<CutsceneId, (gc: GameController) => Cutscene> = {
 	loop1: cutsceneLoop1,
 	loop2: cutsceneLoop2,
 	loop3_worst: cutsceneLoop3Worst,
@@ -18,8 +19,8 @@ const CUTSCENE_MAP: Record<CutsceneId, () => Cutscene> = {
 	loop3_best: cutsceneLoop3Best,
 }
 
-function create(id: CutsceneId): Cutscene {
-	const cutscene = CUTSCENE_MAP[id]()
+function create(id: CutsceneId, gc: GameController): Cutscene {
+	const cutscene = CUTSCENE_MAP[id](gc)
 	if (!cutscene) {
 		throw 'Invalid cutscene id'
 	}

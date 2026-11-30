@@ -9,8 +9,7 @@
   import HighScoresScreen from '#lib/components/HighScoresScreen.svelte'
   import AttractModeScreen from '#lib/components/AttractModeScreen.svelte'
   import {initGame} from '#lib/scripts/initGame.ts'
-  import FlyingTextOverlay from '#lib/components/FlyingTextOverlay.svelte'
-  import CutsceneScreen from '#lib/components/CutsceneScreen.svelte'
+  import TextOverlay from '#lib/components/TextOverlay.svelte'
   import PreWaveScreen from '#lib/components/PreWaveScreen.svelte'
 
   const { testProps }: { testProps?: GameTestProps } = $props()
@@ -28,7 +27,7 @@
 </script>
 <canvas bind:this={canvas} class="size-full"></canvas>
 {#if gc}
-  <FlyingTextOverlay controller={gc.flyingTextController}></FlyingTextOverlay>
+  <TextOverlay controller={gc.overlayTextController}></TextOverlay>
   <HudOverlay {gc}></HudOverlay>
   {#if phase}
     {#if phase.kind === 'title'}
@@ -46,7 +45,7 @@
     {:else if gc.phase.kind === 'attract'}
       <AttractModeScreen></AttractModeScreen>
     {:else if gc.phase.kind === 'cutscene'}
-      <CutsceneScreen phase={gc.phase}></CutsceneScreen>
+<!--      <CutsceneScreen phase={gc.phase}></CutsceneScreen>-->
     {/if}
   {/if}
 {:else}

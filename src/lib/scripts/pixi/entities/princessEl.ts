@@ -1,8 +1,8 @@
-import { ManSprite } from '#lib/scripts/pixi/entities/manSprite.ts'
 import type { GameController } from '#lib/scripts/gameController.ts'
 import type { Princess } from '#lib/scripts/game/entities/princess.ts'
 import { spiralSpawnAnimation } from '#lib/scripts/pixi/vfx/spiralSpawnAnimation.ts'
 import { GameEntityEl } from '#lib/scripts/pixi/entities/gameEntityEl.ts'
+import { ManSprite } from '#lib/scripts/pixi/manSprite.ts'
 
 export class PrincessEl extends GameEntityEl {
 	private sprite: ManSprite

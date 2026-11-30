@@ -74,7 +74,7 @@ export class PhantaEl extends GameEntityEl {
 				color: 'red',
 			}),
 		)
-		this.gc.flyingTextController.addText({
+		this.gc.overlayTextController.addFlyingText({
 			text: 'Hurry!',
 			origin: this.phanta.xy,
 			color: 'red',

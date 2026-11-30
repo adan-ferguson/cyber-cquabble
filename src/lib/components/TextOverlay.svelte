@@ -1,10 +1,10 @@
 <script lang="ts">
-  import type {FlyingTextController} from '#lib/scripts/sv/flyingTextController.svelte.ts'
+  import type {OverlayTextController} from '#lib/scripts/sv/overlayTextController.svelte.ts'
   import {onMount} from 'svelte'
   import {Consts} from '#lib/scripts/consts.ts'
 
   const { controller }: {
-    controller: FlyingTextController
+    controller: OverlayTextController
   } = $props()
 
   let overlay: HTMLDivElement
@@ -34,7 +34,7 @@
   >
     {#each controller.instances as instance (instance.def.uuid)}
       <div
-        class="flying-text"
+        class="text"
         style:left={`${instance.currentPosition.x}px`}
         style:top={`${instance.currentPosition.y}px`}
         style:opacity={1 - instance.t * instance.t}
@@ -53,7 +53,7 @@
     height: 144px;
     transform-origin: top left;
   }
-  .flying-text {
+  .text {
     position: absolute;
     transform: translate(-50%, -50%);
     /*white-space: nowrap;*/

@@ -1,7 +1,7 @@
 import { SvelteSet } from 'svelte/reactivity'
 import { XY } from '#lib/scripts/utils/XY.ts'
 
-type FlyingTextDef = {
+type TextDef = {
 	text: string
 	origin: XY
 	velocity: XY
@@ -11,13 +11,14 @@ type FlyingTextDef = {
 	color: string
 }
 
-type FlyingTextInstance = {
-	def: FlyingTextDef
+type OverlayTextInstance = {
+	def: TextDef
 	currentPosition: XY
 	t: number
 }
 
 type AddParams = {
+	uuid?: string
 	text: string
 	origin: XY
 	velocity?: XY
@@ -25,10 +26,10 @@ type AddParams = {
 	color?: string
 }
 
-export class FlyingTextController {
-	texts = new SvelteSet<FlyingTextDef>()
+export class OverlayTextController {
+	texts = new SvelteSet<TextDef>()
 	time = $state(0)
-	get instances(): FlyingTextInstance[] {
+	get instances(): OverlayTextInstance[] {
 		const time = this.time
 		return [...this.texts].map((def) => {
 			const delta = time - def.startTime
@@ -41,26 +42,41 @@ export class FlyingTextController {
 	}
 	addText(options: AddParams) {
 		this.texts.add({
-			uuid: crypto.randomUUID(),
+			uuid: options.uuid ?? crypto.randomUUID(),
 			startTime: this.time,
-			duration: options.duration ?? 1,
+			duration: options.duration ?? 0,
 			origin: options.origin,
 			text: options.text,
-			velocity: options.velocity ?? { x: 0, y: -5 },
+			velocity: options.velocity ?? { x: 0, y: 0 },
 			color: options.color ?? 'white',
 		})
 	}
-	addScore(amount: number, origin: XY) {
+	addFlyingText(options: AddParams) {
 		this.addText({
+			velocity: { x: 0, y: -5 },
+			duration: 1,
+			...options,
+		})
+	}
+	addFlyingScore(amount: number, origin: XY) {
+		this.addFlyingText({
 			text: amount.toString(),
 			origin,
 			color: 'lime',
 		})
 	}
+	remove(uuid: string) {
+		for (const text of this.texts.values()) {
+			if (text.uuid === uuid) {
+				this.texts.delete(text)
+				break
+			}
+		}
+	}
 	update(delta: number) {
 		this.time += delta
 		for (const text of this.texts.values()) {
-			if (this.time - text.startTime > text.duration) {
+			if (text.duration > 0 && this.time - text.startTime > text.duration) {
 				this.texts.delete(text)
 			}
 		}

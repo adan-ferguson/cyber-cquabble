@@ -1,5 +1,6 @@
 import Cutscene from '#lib/scripts/cutscenes/cutscene.ts'
+import type { GameController } from '#lib/scripts/gameController.ts'
 
-export function cutsceneLoop3Best() {
-	return new Cutscene()
+export function cutsceneLoop3Best(gc: GameController) {
+	return new Cutscene(gc)
 }

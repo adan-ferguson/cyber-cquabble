@@ -1,7 +1,7 @@
 import type { GameController } from '#lib/scripts/gameController.ts'
 import { type Man } from '#lib/scripts/game/entities/man.ts'
 import { particlesAnimation } from '#lib/scripts/pixi/vfx/particlesAnimation.ts'
-import { type AnimationDef, ManSprite } from '#lib/scripts/pixi/entities/manSprite.ts'
+import { type AnimationDef, ManSprite } from '#lib/scripts/pixi/manSprite.ts'
 import { GameEntityEl } from '#lib/scripts/pixi/entities/gameEntityEl.ts'
 
 export type ManAnimationType = 'run' | 'attack' | 'attackWindup' | 'stand'

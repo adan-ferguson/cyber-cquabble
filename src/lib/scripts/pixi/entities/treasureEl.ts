@@ -20,7 +20,7 @@ export class TreasureEl extends GameEntityEl {
 		this.addChild(sprite)
 		treasure.destroyed.listen((reason) => {
 			if (reason === 'collected') {
-				this.gc.flyingTextController.addText({
+				this.gc.overlayTextController.addFlyingText({
 					text: 'Lemon Get!',
 					origin: treasure.xy,
 					color: 'yellow',

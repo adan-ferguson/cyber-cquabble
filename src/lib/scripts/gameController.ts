@@ -4,7 +4,7 @@ import { CoolEvents } from '#lib/scripts/utils/coolEvents.ts'
 import { getInputState } from '#lib/scripts/game/player/inputManager.ts'
 import { MainContainer } from '#lib/scripts/pixi/mainContainer.ts'
 import type { VfxAnimation } from '#lib/scripts/pixi/vfx/vfxAnimation.ts'
-import { FlyingTextController } from '#lib/scripts/sv/flyingTextController.svelte.ts'
+import { OverlayTextController } from '#lib/scripts/sv/overlayTextController.svelte.ts'
 import Cutscene from '#lib/scripts/cutscenes/cutscene.ts'
 import { MusicPlayer } from '#lib/scripts/audio/musicPlayer.ts'
 import { GameOverController } from '#lib/scripts/gameOverController.ts'
@@ -76,7 +76,7 @@ export class GameController {
 	public phaseChanged = CoolEvents.createHandler()
 	public cutsceneStarted = CoolEvents.createHandler<(cutscene: Cutscene) => void>()
 	public phase: ScreenPhase = { kind: 'title' }
-	public flyingTextController = new FlyingTextController()
+	public overlayTextController = new OverlayTextController()
 	private waveCleared = false
 	private mainContainer: MainContainer
 	#cutscene: Cutscene | undefined
@@ -114,7 +114,7 @@ export class GameController {
 			if (this.game.paused) {
 				return
 			}
-			this.flyingTextController.update(delta)
+			this.overlayTextController.update(delta)
 			this.mainContainer.update(delta)
 			this.updated.emit(delta)
 			this.#cutscene?.update(delta)
@@ -224,7 +224,7 @@ export class GameController {
 	}
 
 	async #showCutscene(id: CutsceneId) {
-		this.#cutscene = CutsceneRegistry.create(id)
+		this.#cutscene = CutsceneRegistry.create(id, this)
 		this.app.stage.addChild(this.#cutscene)
 		this.setScreenPhase({
 			kind: 'cutscene',
@@ -242,7 +242,7 @@ export class GameController {
 		this.game = game
 		game.scoreAdded.listen((amount, pos) => {
 			if (pos) {
-				this.flyingTextController.addScore(amount, pos)
+				this.overlayTextController.addFlyingScore(amount, pos)
 			}
 		})
 		game.playerDied.listen(() => {
@@ -267,7 +267,7 @@ export class GameController {
 			}, 4000)
 		})
 		game.extraLifeGained.listen(() => {
-			this.flyingTextController.addText({
+			this.overlayTextController.addFlyingText({
 				text: '1UP',
 				origin: game.level?.player.xy ?? { x: 0, y: 0 },
 				color: 'cyan',
