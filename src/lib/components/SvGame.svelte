@@ -25,6 +25,8 @@
     gc!.phaseChanged.listen(() => phase = gc!.phase)
   })
 
+  $inspect(phase)
+
 </script>
 <canvas bind:this={canvas} class="size-full"></canvas>
 {#if gc}
@@ -33,20 +35,20 @@
   {#if phase}
     {#if phase.kind === 'title'}
       <TitleScreen></TitleScreen>
-    {:else if gc.phase.kind === 'prewave'}
+    {:else if phase.kind === 'prewave'}
       <PreWaveScreen {gc}/>
-    {:else if gc.phase.kind === 'wave'}
+    {:else if phase.kind === 'wave'}
       <WaveScreen></WaveScreen>
-    {:else if gc.phase.kind === 'postwave'}
-      <PostWaveScreen phase={gc.phase}></PostWaveScreen>
-    {:else if gc.phase.kind === 'gameover'}
-      <GameOverScreen phase={gc.phase}></GameOverScreen>
-    {:else if gc.phase.kind === 'highscores'}
+    {:else if phase.kind === 'postwave'}
+      <PostWaveScreen {phase}></PostWaveScreen>
+    {:else if phase.kind === 'gameover'}
+      <GameOverScreen {phase}></GameOverScreen>
+    {:else if phase.kind === 'highscores'}
       <HighScoresScreen></HighScoresScreen>
-    {:else if gc.phase.kind === 'attract'}
+    {:else if phase.kind === 'attract'}
       <AttractModeScreen></AttractModeScreen>
-    {:else if gc.phase.kind === 'cutscene'}
-      <CutsceneScreen phase={gc.phase}></CutsceneScreen>
+    {:else if phase.kind === 'cutscene'}
+      <CutsceneScreen {phase}></CutsceneScreen>
     {/if}
   {/if}
 {:else}

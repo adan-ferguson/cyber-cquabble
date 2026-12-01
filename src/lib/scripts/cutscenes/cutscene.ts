@@ -20,6 +20,7 @@ const SKIP_TIME = 1
 class Cutscene extends Container {
 	events = CoolEvents.map({
 		finished() {},
+		skipChanged(_pct: number) {},
 	})
 	timeline = new CoolTimeline()
 	#finished = false
@@ -77,6 +78,7 @@ class Cutscene extends Container {
 	}
 	update(delta: number) {
 		const state = getInputState()
+		const previousSkipPct = this.skipPct
 		if (state.button1 || state.button2) {
 			this.#skipTimer += delta
 			if (this.skipPct === 1) {
@@ -84,6 +86,9 @@ class Cutscene extends Container {
 			}
 		} else {
 			this.#skipTimer = 0
+		}
+		if (this.skipPct !== previousSkipPct) {
+			this.events.skipChanged.emit(this.skipPct)
 		}
 		if (this.#finished) {
 			return
