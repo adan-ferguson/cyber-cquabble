@@ -72,7 +72,6 @@ export class ManSprite extends AnimatedSprite {
 			frames: [1],
 		})
 	}
-
 	attack() {
 		this.setAnimation({
 			frames: [5, 6, 7],

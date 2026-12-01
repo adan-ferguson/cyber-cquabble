@@ -65,6 +65,7 @@ class Cutscene extends Container {
 		if (this.#finished) {
 			throw 'Cutscene already finished'
 		}
+		this.clearText()
 		this.#finished = true
 		this.events.finished.emit()
 	}

@@ -11,6 +11,7 @@
   import {initGame} from '#lib/scripts/initGame.ts'
   import TextOverlay from '#lib/components/TextOverlay.svelte'
   import PreWaveScreen from '#lib/components/PreWaveScreen.svelte'
+  import CutsceneScreen from '#lib/components/CutsceneScreen.svelte'
 
   const { testProps }: { testProps?: GameTestProps } = $props()
 
@@ -45,7 +46,7 @@
     {:else if gc.phase.kind === 'attract'}
       <AttractModeScreen></AttractModeScreen>
     {:else if gc.phase.kind === 'cutscene'}
-<!--      <CutsceneScreen phase={gc.phase}></CutsceneScreen>-->
+      <CutsceneScreen phase={gc.phase}></CutsceneScreen>
     {/if}
   {/if}
 {:else}

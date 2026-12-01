@@ -7,9 +7,9 @@ import { VfxAnimation } from '#lib/scripts/pixi/vfx/vfxAnimation.ts'
 import { SpearSprite } from '#lib/scripts/pixi/spearSprite.ts'
 
 export function cutsceneLoop1(gc: GameController) {
-	const princess = createPrincessActor()
-	const man = createManActor()
-	const redMan = createRedManActor()
+	const princess = new ManActor({ color: 'hotpink' })
+	const man = new ManActor({ color: 'cyan' })
+	const redMan = new ManActor({ color: 'red' })
 	const cutscene = new Cutscene(gc)
 	cutscene.timeline
 		.add(0, () => {
@@ -64,12 +64,12 @@ export function cutsceneLoop1(gc: GameController) {
 				new VfxAnimation(spearSprite, {
 					duration: 2,
 					update({ time }) {
-						spearSprite.position = XY.sum(origin, XY.scale({ x: 1, y: 0 }, time * 64))
+						spearSprite.position = XY.sum(origin, XY.scale({ x: 1, y: 0 }, time * 85))
 					},
 				}),
 			)
 		})
-		.add(16.1, () => {
+		.add(15.7, () => {
 			redMan.jump(24)
 		})
 		.add(18, () => {
@@ -80,22 +80,4 @@ export function cutsceneLoop1(gc: GameController) {
 			cutscene.finish()
 		})
 	return cutscene
-}
-
-function createPrincessActor() {
-	const actor = new ManActor()
-	actor.sprite.tint = 'hotpink'
-	return actor
-}
-
-function createManActor() {
-	const actor = new ManActor()
-	actor.sprite.tint = 'cyan'
-	return actor
-}
-
-function createRedManActor() {
-	const actor = new ManActor()
-	actor.sprite.tint = 'red'
-	return actor
 }

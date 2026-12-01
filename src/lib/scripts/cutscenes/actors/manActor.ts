@@ -2,12 +2,22 @@ import { CutsceneActor } from '#lib/scripts/cutscenes/cutsceneActor.ts'
 import CoolRect from '#lib/scripts/utils/coolRect.ts'
 import { ManSprite } from '#lib/scripts/pixi/manSprite.ts'
 
+type Options = {
+	color: string
+}
+
 export class ManActor extends CutsceneActor {
 	sprite: ManSprite
 	#jumping = false
-	constructor() {
+	#options: Options
+	constructor(options: Partial<Options>) {
 		super()
+		this.#options = {
+			color: 'white',
+			...options,
+		}
 		this.sprite = new ManSprite()
+		this.sprite.tint = this.#options.color
 		this.addChild(this.sprite)
 	}
 	get bounds() {

@@ -6,6 +6,7 @@ export class VfxLayer extends Container {
 	addAnimation(animation: VfxAnimation) {
 		this.animations.add(animation)
 		this.addChild(animation.pixiEl)
+		animation.update(0)
 	}
 	update(delta: number) {
 		for (const animation of [...this.animations]) {
