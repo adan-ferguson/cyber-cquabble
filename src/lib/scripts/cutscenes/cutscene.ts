@@ -6,14 +6,16 @@ import type { CutsceneActor } from '#lib/scripts/cutscenes/cutsceneActor.ts'
 import type { GameController } from '#lib/scripts/gameController.ts'
 import { CoolTimeline } from '#lib/scripts/utils/coolTimeline.ts'
 import { Consts } from '#lib/scripts/consts.ts'
-import { SpearSprite } from '#lib/scripts/pixi/spearSprite.ts'
-import { VfxAnimation } from '#lib/scripts/pixi/vfx/vfxAnimation.ts'
+import { getInputState } from '#lib/scripts/game/player/inputManager.ts'
+import { clamp } from '#lib/scripts/utils/clamp.ts'
 
 export type TextData = {
 	text: string
 	color: ColorSource
 	position: XY
 }
+
+const SKIP_TIME = 1
 
 class Cutscene extends Container {
 	events = CoolEvents.map({
@@ -26,6 +28,7 @@ class Cutscene extends Container {
 	vfxLayerBack: VfxLayer
 	#gc: GameController
 	#currentText: string = ''
+	#skipTimer = 0
 	constructor(gc: GameController) {
 		super()
 		this.#gc = gc
@@ -41,6 +44,9 @@ class Cutscene extends Container {
 	}
 	get height() {
 		return Consts.GAME_HEIGHT
+	}
+	get skipPct() {
+		return clamp(this.#skipTimer / SKIP_TIME, 0, 1)
 	}
 	clearText() {
 		if (this.#currentText) {
@@ -70,6 +76,15 @@ class Cutscene extends Container {
 		this.events.finished.emit()
 	}
 	update(delta: number) {
+		const state = getInputState()
+		if (state.button1 || state.button2) {
+			this.#skipTimer += delta
+			if (this.skipPct === 1) {
+				this.finish()
+			}
+		} else {
+			this.#skipTimer = 0
+		}
 		if (this.#finished) {
 			return
 		}

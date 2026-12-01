@@ -1,14 +1,15 @@
 <script lang="ts">
   import type {CutscenePhase} from '#lib/scripts/gameController.ts'
+  import {onMount} from 'svelte'
 
   const { phase }: {
     phase: CutscenePhase
   } = $props()
 
-  $effect(() => {
-    phase.cutscene.events.skipping.listen((t) => {
-      
-    })
+  let skipPct = $state(0)
+
+  onMount(() => {
+    skipPct = phase.cutscene.skipPct
   })
 
 </script>
