@@ -54,6 +54,8 @@ const songCache = new Map<SongName, Music>()
 
 const BASE_MUSIC_VOLUME = 0.4
 
+const SONG_CHANNEL = 'song'
+
 export const MusicPlayer = {
 	async preload() {
 		const toUrl = (filename: string) => `/assets/music/${filename}`
@@ -87,16 +89,20 @@ export const MusicPlayer = {
 			volume: song.volume,
 		}
 		if (fastVersion && song.fast) {
-			CoolAudio.play(song.fast, 'song', options)
+			CoolAudio.play(song.fast, SONG_CHANNEL, options)
 		} else if (song.leadin) {
-			CoolAudio.play([song.leadin, song.main], 'song', options)
+			CoolAudio.play([song.leadin, song.main], SONG_CHANNEL, options)
 		} else {
-			CoolAudio.play(song.main, 'song', options)
+			CoolAudio.play(song.main, SONG_CHANNEL, options)
 		}
 	},
 	stop() {
-		CoolAudio.stop('song')
+		CoolAudio.stop(SONG_CHANNEL)
 	},
-	mute() {},
-	unmute() {},
+	mute() {
+		CoolAudio.mute(SONG_CHANNEL)
+	},
+	unmute() {
+		CoolAudio.unmute(SONG_CHANNEL)
+	},
 }

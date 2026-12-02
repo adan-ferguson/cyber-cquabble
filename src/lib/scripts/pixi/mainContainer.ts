@@ -18,16 +18,17 @@ export class MainContainer extends Container {
 		this.entitiesLayer = new EntitiesLayer(gc)
 		this.vfxLayer = new VfxLayer()
 		this.addChild(this.backgroundLayer, this.terrainLayer, this.entitiesLayer, this.vfxLayer)
-		gc.phaseChanged.listen(() => {
+		gc.phaseChanged.listen((phase) => {
 			this.vfxLayer.clear()
 			this.entitiesLayer.clear()
 			this.terrainLayer.clear()
-			if (gc.phase.kind === 'wave') {
-				const level = gc.game!.level!
+			this.visible = phase.kind === 'wave'
+			if (phase.kind === 'wave') {
+				const level = gc.game?.level
+				if (!level) {
+					throw new Error('Wave phase requires an active level')
+				}
 				this.terrainLayer.setLevel(level)
-				this.visible = true
-			} else {
-				this.visible = false
 			}
 		})
 	}
