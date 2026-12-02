@@ -36,6 +36,7 @@ export class ManEl extends GameEntityEl {
 		this.sprite = new ManSprite()
 		this.sprite.setAnimation(defs[man.currentAnimation])
 		this.sprite.tint = man.color
+		this.addChild(this.sprite)
 		man.destroyed.listen(() => {
 			gc.addAnimation(particlesAnimation(man.worldBounds, man.color, 2, 3))
 		})

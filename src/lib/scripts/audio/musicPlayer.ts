@@ -97,4 +97,6 @@ export const MusicPlayer = {
 	stop() {
 		CoolAudio.stop('song')
 	},
+	mute() {},
+	unmute() {},
 }

@@ -78,6 +78,7 @@ export class GameController {
 	private mainContainer: MainContainer
 	#cutscene: Cutscene | undefined
 	#attractModeTime = 0
+	#buttonState: 'down' | 'up' | 'justPressed' = 'up'
 	static setup(app: Application, testProps?: GameTestProps) {
 		return new GameController(app, testProps)
 	}
@@ -95,16 +96,29 @@ export class GameController {
 			this.#showCutsceneForever(testProps.cutscene)
 		}
 	}
+	#updateButtonDown() {
+		const { button1, button2 } = getInputState()
+		const down = button1 || button2
+		if (down) {
+			if (this.#buttonState === 'up') {
+				this.#buttonState = 'justPressed'
+			} else {
+				this.#buttonState = 'down'
+			}
+		} else {
+			this.#buttonState = 'up'
+		}
+	}
 	get isTestMode() {
 		return this.testProps !== undefined
 	}
 	private setupTicker(app: Application) {
 		app.ticker.add((ticker) => {
+			this.#updateButtonDown()
 			const delta = ticker.deltaMS / 1000
 			if (!this.game) {
 				this.#attractModeTime += delta
-				const { button1, button2 } = getInputState()
-				if (button1 || button2) {
+				if (this.#buttonState === 'justPressed') {
 					this.startGame()
 				}
 				if (this.#attractModeTime > ATTRACT_MODE_START_TIME) {
@@ -113,9 +127,9 @@ export class GameController {
 				return
 			}
 			if (this.game.isAttractMode) {
-				const { button1, button2 } = getInputState()
-				if (button1 || button2) {
+				if (this.#buttonState === 'justPressed') {
 					this.endGame()
+					return
 				}
 			}
 			this.#attractModeTime = 0
@@ -131,6 +145,7 @@ export class GameController {
 	}
 	startGame(wave: number = 1) {
 		this.#initGame(wave)
+		MusicPlayer.unmute()
 		this.preWave()
 	}
 	endGame() {
@@ -186,7 +201,7 @@ export class GameController {
 		MusicPlayer.play('spawn')
 		this.mainContainer.showPlayerSpawnAnimation(level).then(() => {
 			game.beginLevel()
-			if (level.song && !game.isAttractMode) {
+			if (level.song) {
 				MusicPlayer.play(level.song)
 			} else {
 				MusicPlayer.stop()
@@ -291,6 +306,7 @@ export class GameController {
 	}
 
 	#startAttractMode() {
+		MusicPlayer.mute()
 		this.#initGame(ATTRACT_MODE_WAVE, true).prepareLevel()
 		this.startLevel()
 	}

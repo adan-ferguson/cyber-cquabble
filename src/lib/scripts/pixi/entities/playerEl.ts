@@ -52,6 +52,7 @@ export class PlayerEl extends GameEntityEl {
 	) {
 		super(gc, player)
 		this.sprite = new ManSprite()
+		this.addChild(this.sprite)
 		this.sprite.setAnimation(defs.idle)
 		this.sprite.tint = 'cyan'
 		this.zIndex = 1
