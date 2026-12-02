@@ -6,8 +6,6 @@
   import WaveScreen from '#lib/components/WaveScreen.svelte'
   import PostWaveScreen from '#lib/components/PostWaveScreen.svelte'
   import GameOverScreen from '#lib/components/GameOverScreen.svelte'
-  import HighScoresScreen from '#lib/components/HighScoresScreen.svelte'
-  import AttractModeScreen from '#lib/components/AttractModeScreen.svelte'
   import {initGame} from '#lib/scripts/initGame.ts'
   import TextOverlay from '#lib/components/TextOverlay.svelte'
   import PreWaveScreen from '#lib/components/PreWaveScreen.svelte'
@@ -41,8 +39,6 @@
       <PostWaveScreen {phase}></PostWaveScreen>
     {:else if phase.kind === 'gameover'}
       <GameOverScreen {phase}></GameOverScreen>
-    {:else if phase.kind === 'attract'}
-      <AttractModeScreen></AttractModeScreen>
     {:else if phase.kind === 'cutscene'}
       <CutsceneScreen {phase}></CutsceneScreen>
     {/if}
