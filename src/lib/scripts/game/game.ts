@@ -10,6 +10,7 @@ import { MusicPlayer } from '#lib/scripts/audio/musicPlayer.ts'
 import { SfxPlayer } from '#lib/scripts/audio/sfxPlayer.ts'
 import { CoolAudio, type PlaybackHandle } from '#lib/scripts/audio/coolAudio.ts'
 import { getInputState, type InputState } from '#lib/scripts/game/player/inputManager.ts'
+import { AttractMode } from '#lib/scripts/game/attractMode.ts'
 
 const EXTRA_LIFE = 25000
 const SCORE_ROLLING_SPEED = 4000
@@ -41,7 +42,7 @@ class Game {
 	private pauseWasDown = false
 	paused = false
 	continuesUsed = 0
-	#attractMode = false
+	#attractMode: AttractMode | undefined
 	get activeEntities(): GameEntity[] {
 		return this.level?.entitiesManager.activeEntities ?? []
 	}
@@ -52,7 +53,7 @@ class Game {
 		return new Game()
 	}
 	constructor(wave: number = 1, attractMode: boolean = false) {
-		this.#attractMode = attractMode
+		this.#attractMode = attractMode ? new AttractMode() : undefined
 		this.setWave(wave)
 		this.targetScore.addInterval(EXTRA_LIFE, () => {
 			SfxPlayer.play('extraLife')
@@ -68,7 +69,7 @@ class Game {
 	}
 	getInputState(): InputState {
 		if (this.#attractMode) {
-			return {} // TODO: Get attract mode input state
+			return this.#attractMode.getInputState()
 		} else {
 			return getInputState()
 		}
@@ -91,18 +92,22 @@ class Game {
 		if (!this.level?.running) {
 			return
 		}
-		const pauseDown = this.getInputState().pause
-		if (pauseDown && !this.pauseWasDown) {
-			this.paused = !this.paused
-			if (this.paused) {
-				CoolAudio.pause()
-			} else {
-				CoolAudio.resume()
+		if (this.#attractMode) {
+			this.#attractMode.update(delta)
+		} else {
+			const pauseDown = this.getInputState().pause
+			if (pauseDown && !this.pauseWasDown) {
+				this.paused = !this.paused
+				if (this.paused) {
+					CoolAudio.pause()
+				} else {
+					CoolAudio.resume()
+				}
 			}
-		}
-		this.pauseWasDown = pauseDown
-		if (this.paused) {
-			return
+			this.pauseWasDown = pauseDown
+			if (this.paused) {
+				return
+			}
 		}
 		this.level.update(delta)
 		if (this.screenFadeCountdown?.countdown(delta).finished) {
@@ -163,6 +168,9 @@ class Game {
 		this.rollingScore.value += Math.round(change * Math.sign(difference))
 	}
 	addScore(amount: number, sourcePosition?: XY) {
+		if (this.isAttractMode) {
+			return
+		}
 		this.targetScore.value += amount
 		this.scoreAdded.emit(amount, sourcePosition)
 	}

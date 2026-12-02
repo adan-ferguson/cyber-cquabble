@@ -39,10 +39,6 @@ export type HighScoresPhase = {
 	kind: 'highscores'
 }
 
-export type AttractPhase = {
-	kind: 'attract'
-}
-
 export type CutscenePhase = {
 	kind: 'cutscene'
 	cutscene: Cutscene
@@ -55,7 +51,6 @@ export type ScreenPhase =
 	| GameOverPhase
 	| TitlePhase
 	| HighScoresPhase
-	| AttractPhase
 	| CutscenePhase
 
 export type GameTestProps =
@@ -173,11 +168,8 @@ export class GameController {
 		}, 2500)
 	}
 	setScreenPhase(phase: ScreenPhase) {
-		if (!this.game) {
-			return
-		}
 		if (phase.kind !== 'wave') {
-			this.game.endLevel()
+			this.game?.endLevel()
 		}
 		this.phase = phase
 		this.phaseChanged.emit(phase)
@@ -194,7 +186,7 @@ export class GameController {
 		MusicPlayer.play('spawn')
 		this.mainContainer.showPlayerSpawnAnimation(level).then(() => {
 			game.beginLevel()
-			if (level.song) {
+			if (level.song && !game.isAttractMode) {
 				MusicPlayer.play(level.song)
 			} else {
 				MusicPlayer.stop()
@@ -260,7 +252,9 @@ export class GameController {
 			}
 		})
 		game.playerDied.listen(() => {
-			if (!game.lives) {
+			if (game.isAttractMode) {
+				this.endGame()
+			} else if (!game.lives) {
 				this.gameOver()
 			} else {
 				this.preWave()
