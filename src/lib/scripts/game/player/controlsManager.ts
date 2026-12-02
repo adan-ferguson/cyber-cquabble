@@ -10,7 +10,7 @@ export class ControlsManager {
 	public facing = 1
 	constructor(private player: Player) {}
 	update() {
-		this.inputState = getInputState()
+		this.inputState = this.player.game.getInputState()
 		this.x = this.inputState.moveX
 		this.y = this.inputState.moveY
 		this.tryJump()

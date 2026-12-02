@@ -9,7 +9,7 @@ import { CoolCountdown } from '#lib/scripts/utils/coolCountdown.ts'
 import { MusicPlayer } from '#lib/scripts/audio/musicPlayer.ts'
 import { SfxPlayer } from '#lib/scripts/audio/sfxPlayer.ts'
 import { CoolAudio, type PlaybackHandle } from '#lib/scripts/audio/coolAudio.ts'
-import { getInputState } from '#lib/scripts/game/player/inputManager.ts'
+import { getInputState, type InputState } from '#lib/scripts/game/player/inputManager.ts'
 
 const EXTRA_LIFE = 25000
 const SCORE_ROLLING_SPEED = 4000
@@ -41,6 +41,7 @@ class Game {
 	private pauseWasDown = false
 	paused = false
 	continuesUsed = 0
+	#attractMode = false
 	get activeEntities(): GameEntity[] {
 		return this.level?.entitiesManager.activeEntities ?? []
 	}
@@ -50,7 +51,8 @@ class Game {
 	static async load() {
 		return new Game()
 	}
-	constructor(wave: number = 1) {
+	constructor(wave: number = 1, attractMode: boolean = false) {
+		this.#attractMode = attractMode
 		this.setWave(wave)
 		this.targetScore.addInterval(EXTRA_LIFE, () => {
 			SfxPlayer.play('extraLife')
@@ -58,8 +60,18 @@ class Game {
 			this.extraLifeGained.emit()
 		})
 	}
+	get isAttractMode() {
+		return this.#attractMode
+	}
 	get loops() {
 		return this.level?.loops ?? 1
+	}
+	getInputState(): InputState {
+		if (this.#attractMode) {
+			return {} // TODO: Get attract mode input state
+		} else {
+			return getInputState()
+		}
 	}
 	nextWave() {
 		this.wave++
@@ -79,7 +91,7 @@ class Game {
 		if (!this.level?.running) {
 			return
 		}
-		const pauseDown = getInputState().pause
+		const pauseDown = this.getInputState().pause
 		if (pauseDown && !this.pauseWasDown) {
 			this.paused = !this.paused
 			if (this.paused) {

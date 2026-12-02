@@ -5,7 +5,6 @@
 
   let creditsText = $state("Credits 999")
   let showText = $state(false)
-  let showScoreboard = $state(false)
   let attractModeState = $state(0)
 
   onMount(() => {
@@ -21,44 +20,29 @@
     setTimeout(() => {
       showText = true
     }, 1000)
-    const k = setInterval(() => {
-      showScoreboard = !showScoreboard
-    }, 10000)
     return () => {
       clearInterval(j)
-      clearInterval(k)
     }
   })
 
 </script>
 
 <div class="cover-everything main">
-  {#if showScoreboard}
-    <div class="cover-everything">
-      <div>Top Cquabllers</div>
-      <ol>
-        {#each getHighScores() as score, i (i)}
-          <li class:crazy-text={i == 0}>{score}</li>
-        {/each}
-      </ol>
+  <div class="logo-window">
+    <img
+      class="logo"
+      src="/assets/logo.png"
+      alt="Khananaphone Electronics"
+    />
+  </div>
+  {#if showText}
+    <div class="copy">
+      <p>PRESENTED BY:</p>
+      <p>KHANANAPHONE ELECTRONICS INC. LTD</p>
+      <p>EXTRA CQUABBLER EVERY <span class="crazy-text">25000 POINTS</span></p>
+      <p>WASD + JK TO SHOOT, OR ARROWS + ZX TO SHOOT, OR USE A CONTROLLER</p>
     </div>
-  {:else}
-    <div class="logo-window">
-      <img
-        class="logo"
-        src="/assets/logo.png"
-        alt="Khananaphone Electronics"
-      />
-    </div>
-    {#if showText}
-      <div class="copy">
-        <p>PRESENTED BY:</p>
-        <p>KHANANAPHONE ELECTRONICS INC. LTD</p>
-        <p>EXTRA CQUABBLER EVERY <span class="crazy-text">25000 POINTS</span></p>
-        <p>WASD + JK TO SHOOT, OR ARROWS + ZX TO SHOOT, OR USE A CONTROLLER</p>
-      </div>
-      <div class="credits">{creditsText}</div>
-    {/if}
+    <div class="credits">{creditsText}</div>
   {/if}
 </div>
 

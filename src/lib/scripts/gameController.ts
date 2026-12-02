@@ -69,6 +69,8 @@ export type GameTestProps =
 	  }
 
 const SINGLE_LEVEL_TEST_MODE = false
+const ATTRACT_MODE_START_TIME = 9
+const ATTRACT_MODE_WAVE = 4
 
 export class GameController {
 	public game: Game | undefined
@@ -80,6 +82,7 @@ export class GameController {
 	private waveCleared = false
 	private mainContainer: MainContainer
 	#cutscene: Cutscene | undefined
+	#attractModeTime = 0
 	static setup(app: Application, testProps?: GameTestProps) {
 		return new GameController(app, testProps)
 	}
@@ -104,12 +107,23 @@ export class GameController {
 		app.ticker.add((ticker) => {
 			const delta = ticker.deltaMS / 1000
 			if (!this.game) {
+				this.#attractModeTime += delta
 				const { button1, button2 } = getInputState()
 				if (button1 || button2) {
 					this.startGame()
 				}
+				if (this.#attractModeTime > ATTRACT_MODE_START_TIME) {
+					this.#startAttractMode()
+				}
 				return
 			}
+			if (this.game.isAttractMode) {
+				const { button1, button2 } = getInputState()
+				if (button1 || button2) {
+					this.endGame()
+				}
+			}
+			this.#attractModeTime = 0
 			this.game.update(delta)
 			if (this.game.paused) {
 				return
@@ -237,8 +251,8 @@ export class GameController {
 
 	#congratulations() {}
 
-	#initGame(wave = 1) {
-		const game = new Game(wave)
+	#initGame(wave = 1, attractMode: boolean = false) {
+		const game = new Game(wave, attractMode)
 		this.game = game
 		game.scoreAdded.listen((amount, pos) => {
 			if (pos) {
@@ -274,10 +288,16 @@ export class GameController {
 				duration: 2,
 			})
 		})
+		return game
 	}
 	async #showCutsceneForever(cutscene: CutsceneId) {
 		while (true) {
 			await this.#showCutscene(cutscene)
 		}
+	}
+
+	#startAttractMode() {
+		this.#initGame(ATTRACT_MODE_WAVE, true).prepareLevel()
+		this.startLevel()
 	}
 }

@@ -25,8 +25,6 @@
     gc!.phaseChanged.listen(() => phase = gc!.phase)
   })
 
-  $inspect(phase)
-
 </script>
 <canvas bind:this={canvas} class="size-full"></canvas>
 {#if gc}
@@ -43,8 +41,6 @@
       <PostWaveScreen {phase}></PostWaveScreen>
     {:else if phase.kind === 'gameover'}
       <GameOverScreen {phase}></GameOverScreen>
-    {:else if phase.kind === 'highscores'}
-      <HighScoresScreen></HighScoresScreen>
     {:else if phase.kind === 'attract'}
       <AttractModeScreen></AttractModeScreen>
     {:else if phase.kind === 'cutscene'}
