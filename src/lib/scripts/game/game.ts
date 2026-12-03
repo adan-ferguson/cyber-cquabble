@@ -61,8 +61,8 @@ class Game {
 			this.extraLifeGained.emit()
 		})
 	}
-	get isAttractMode() {
-		return this.#attractMode
+	get isAttractMode(): boolean {
+		return !!this.#attractMode
 	}
 	get loops() {
 		return this.level?.loops ?? 1

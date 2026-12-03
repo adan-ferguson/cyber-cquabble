@@ -58,7 +58,6 @@
     transform: translate(-50%, -50%);
     /*white-space: nowrap;*/
     pointer-events: none;
-    font-size: 4px;
     letter-spacing: 0;
   }
 </style>

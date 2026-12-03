@@ -97,9 +97,10 @@ export class GameController {
 		}
 	}
 	#updateButtonDown() {
-		const { button1, button2 } = getInputState()
-		const down = button1 || button2
-		if (down) {
+		const state = getInputState()
+		const anyDown =
+			state.button1 || state.button2 || state.moveX !== 0 || state.moveY !== 0 || state.pause
+		if (anyDown) {
 			if (this.#buttonState === 'up') {
 				this.#buttonState = 'justPressed'
 			} else {
@@ -116,31 +117,34 @@ export class GameController {
 		app.ticker.add((ticker) => {
 			this.#updateButtonDown()
 			const delta = ticker.deltaMS / 1000
-			if (!this.game) {
-				this.#attractModeTime += delta
-				if (this.#buttonState === 'justPressed') {
-					this.startGame()
+			const { game } = this
+			if (!game) {
+				if (this.phase.kind === 'title') {
+					this.#attractModeTime += delta
+					if (this.#buttonState === 'justPressed') {
+						this.startGame()
+					}
+					if (this.#attractModeTime > ATTRACT_MODE_START_TIME) {
+						this.#startAttractMode()
+					}
 				}
-				if (this.#attractModeTime > ATTRACT_MODE_START_TIME) {
-					this.#startAttractMode()
+			} else {
+				if (game.isAttractMode) {
+					if (this.#buttonState === 'justPressed') {
+						this.endGame()
+						return
+					}
 				}
-				return
-			}
-			if (this.game.isAttractMode) {
-				if (this.#buttonState === 'justPressed') {
-					this.endGame()
+				this.#attractModeTime = 0
+				game.update(delta)
+				if (game.paused) {
 					return
 				}
+				this.overlayTextController.update(delta)
+				this.mainContainer.update(delta)
+				this.updated.emit(delta)
+				this.#cutscene?.update(delta)
 			}
-			this.#attractModeTime = 0
-			this.game.update(delta)
-			if (this.game.paused) {
-				return
-			}
-			this.overlayTextController.update(delta)
-			this.mainContainer.update(delta)
-			this.updated.emit(delta)
-			this.#cutscene?.update(delta)
 		})
 	}
 	startGame(wave: number = 1) {
@@ -149,8 +153,12 @@ export class GameController {
 		this.preWave()
 	}
 	endGame() {
+		this.game?.endLevel()
 		this.game = undefined
-		this.setScreenPhase({ kind: 'title' })
+		this.#cutscene = undefined
+		this.#attractModeTime = 0
+		this.phase = { kind: 'title' }
+		this.phaseChanged.emit(this.phase)
 	}
 	gameOver() {
 		const { game } = this
@@ -309,5 +317,6 @@ export class GameController {
 		MusicPlayer.mute()
 		this.#initGame(ATTRACT_MODE_WAVE, true).prepareLevel()
 		this.startLevel()
+		this.#attractModeTime = 0
 	}
 }

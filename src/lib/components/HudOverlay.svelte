@@ -10,16 +10,20 @@
   let lives = $state(0)
   let levelName = $state("")
   let darkMode = $state(false)
+  let gameOn = $state(false)
+  let attractMode = $state(false)
 
   const scoreDisplay = $derived(score.toString().padStart(12, '0'))
 
   onMount(() => {
     return gc.updated.listen(() => {
+      attractMode = gc.game?.isAttractMode
       score = gc.game?.score ?? 0
       wave = gc.game ? gc.game.wave.toString() : ""
       lives = gc.game?.lives ?? 0
-      levelName = gc.game?.level?.displayName ?? ""
+      levelName = attractMode ? 'Demo' : (gc.game?.level?.displayName ?? "")
       darkMode = gc.phase.kind !== 'wave'
+      gameOn = !!gc.game
     })
   })
 </script>
@@ -31,7 +35,7 @@
   <div class="top">
     {levelName}
   </div>
-  <div class="bottom">
+  <div class="bottom" style:visibility={gameOn && !attractMode ? 'visible' : 'hidden'}>
     <div class="lives-and-score">
       {lives}x
       <img src="/assets/sprites/man-icon.png" alt="Lives">
