@@ -64,7 +64,7 @@ export type GameTestProps =
 	  }
 
 const SINGLE_LEVEL_TEST_MODE = false
-const ATTRACT_MODE_START_TIME = 9
+const ATTRACT_MODE_START_TIME = 12
 const ATTRACT_MODE_WAVE = 4
 
 export class GameController {

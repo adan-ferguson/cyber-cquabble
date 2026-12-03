@@ -14,7 +14,6 @@ export class CoolChannel {
 			source.disconnect()
 		}
 		this.sources.clear()
-		this.gainNode.gain.value = 1
 		return this
 	}
 	nextPlayback() {
