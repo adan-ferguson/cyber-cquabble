@@ -35,10 +35,10 @@ export class ManEl extends GameEntityEl {
 		super(gc, man)
 		this.sprite = new ManSprite()
 		this.sprite.setAnimation(defs[man.currentAnimation])
-		this.sprite.tint = man.color
+		this.sprite.tint = this.getHealthBasedColor()
 		this.addChild(this.sprite)
 		man.destroyed.listen(() => {
-			gc.addAnimation(particlesAnimation(man.worldBounds, man.color, 2, 3))
+			gc.addAnimation(particlesAnimation(man.worldBounds, this.getHealthBasedColor(), 2, 3))
 		})
 		man.animationChanged.listen(() => {
 			this.sprite.setAnimation(defs[man.currentAnimation])
@@ -49,6 +49,14 @@ export class ManEl extends GameEntityEl {
 		})
 	}
 
+	override get minHealthColor() {
+		return this.man.crazy ? 'lime' : super.minHealthColor
+	}
+
+	override get maxHealthColor() {
+		return this.man.crazy ? 'green' : super.maxHealthColor
+	}
+
 	override get debugRects() {
 		return [this.man.hitbox]
 	}
@@ -57,12 +65,16 @@ export class ManEl extends GameEntityEl {
 		if (this.#flashTime > 0) {
 			this.#flashTime -= delta
 			if (this.#flashTime <= 0) {
-				this.sprite.tint = this.man.color
+				this.sprite.tint = this.getHealthBasedColor()
 			}
 		}
 		if (this.man.flashInterval) {
 			const flash = Math.floor(this.man.time / this.man.flashInterval) % 2 === 0
-			this.sprite.tint = flash ? 'white' : this.man.color
+			if (flash) {
+				this.sprite.tint = 'white'
+			} else {
+				this.sprite.tint = this.getHealthBasedColor()
+			}
 		}
 	}
 }

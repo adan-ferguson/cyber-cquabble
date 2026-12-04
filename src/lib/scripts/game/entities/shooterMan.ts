@@ -10,7 +10,6 @@ const ATTACK_DURATION = 1.4
 
 export type ShooterManProps = ManProps & {
 	speed: number
-	crazy: boolean
 }
 
 export class ShooterMan extends Man {

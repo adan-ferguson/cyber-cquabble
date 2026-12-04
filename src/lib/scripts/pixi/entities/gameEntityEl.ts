@@ -1,10 +1,14 @@
-import { Container, Graphics } from 'pixi.js'
+import { type ColorSource, Container, Graphics } from 'pixi.js'
 import type { GameEntity } from '#lib/scripts/game/gameEntity.ts'
 import type { GameController } from '#lib/scripts/gameController.ts'
 import { Consts } from '#lib/scripts/consts.ts'
 import type CoolRect from '#lib/scripts/utils/coolRect.ts'
+import { formatHex, interpolate } from 'culori'
+import { clamp } from '#lib/scripts/utils/clamp.ts'
 
 const DEBUG = false
+const ONE_HEALTH_COLOR = 'magenta'
+const MULTI_HEALTH_COLOR = '#600060'
 
 export abstract class GameEntityEl extends Container {
 	private debugGfx: Graphics
@@ -18,6 +22,19 @@ export abstract class GameEntityEl extends Container {
 		super()
 		this.zIndex = 0
 		this.addChild((this.debugGfx = new Graphics()))
+	}
+	get minHealthColor() {
+		return ONE_HEALTH_COLOR
+	}
+	get maxHealthColor() {
+		return MULTI_HEALTH_COLOR
+	}
+	getHealthBasedColor(): ColorSource {
+		return pctToColor(
+			this.minHealthColor,
+			this.maxHealthColor,
+			(this.entity.health - 1) / this.entity.maxHealth,
+		)
 	}
 	public update(delta: number) {
 		this.scale.set(this.entity.scale * this.entity.facing, this.entity.scale)
@@ -44,4 +61,9 @@ export abstract class GameEntityEl extends Container {
 		this.update2(delta)
 	}
 	protected update2(_delta: number) {}
+}
+
+function pctToColor(minColor: string, maxColor: string, pct: number): ColorSource {
+	const ptm = interpolate([minColor, maxColor])
+	return formatHex(ptm(clamp(pct, 0, 1)))
 }

@@ -1,32 +1,33 @@
-import type { XY } from '#lib/scripts/utils/XY.ts'
 import { Enemy } from '#lib/scripts/game/entities/enemy.ts'
 import type { GameEntityEl } from '#lib/scripts/pixi/entities/gameEntityEl.ts'
 import type { GameController } from '#lib/scripts/gameController.ts'
 import { type ManAnimationType, ManEl } from '#lib/scripts/pixi/entities/manEl.ts'
-import { Projectile } from '#lib/scripts/game/projectile.ts'
 import { CoolEvents } from '#lib/scripts/utils/coolEvents.ts'
 import CoolRect from '#lib/scripts/utils/coolRect.ts'
 import type { LevelInstance } from '#lib/scripts/game/levelInstance.ts'
-import type { ColorSource } from 'pixi.js'
 
 export type ManProps = {
 	facing: 1 | -1
 	health: number
 	scale: number
+	crazy: boolean
 }
 
 export abstract class Man extends Enemy {
 	public animationChanged = CoolEvents.createHandler()
+	crazy: boolean
 	protected constructor(level: LevelInstance, props: Partial<ManProps> = {}) {
 		super(level)
 		const p: ManProps = {
 			facing: 1,
 			health: 1,
 			scale: 1,
+			crazy: false,
 			...props,
 		}
 		this.facing = p.facing
 		this.scale = p.scale
+		this.crazy = p.crazy
 		this.#maxHealth = p.health
 	}
 	readonly #maxHealth: number
