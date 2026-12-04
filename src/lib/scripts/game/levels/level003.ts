@@ -43,7 +43,7 @@ x.......x............xtxx.....xx
 x...x...x........x...x.xx.....xx
 x.......x..............xx.....xx
 xs......x..............xx.....xx
-xxllllllxllllllllllllllxxlllllxx
+xxllllllxxxxxxxxxxxllllxxlllllxx
 `,
 		`
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx

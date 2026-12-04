@@ -4,7 +4,7 @@ export const LevelBoss: LevelDef = {
 	displayName: 'Boss Fight!',
 	phantaSpawnTime: 0,
 	hasPrincess: true,
-	treasureSpawnTime: [4, 14.5, 39],
+	treasureSpawnTime: [4, 14.5, 34],
 	tiles: `
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 x..............................x

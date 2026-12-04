@@ -16,6 +16,7 @@ export class PrincessEl extends GameEntityEl {
 			frames: [0],
 		})
 		this.sprite.tint = 'hotpink'
+		this.addChild(this.sprite)
 		princess.rescued.listen(() => {
 			gc.addAnimation(
 				spiralSpawnAnimation({

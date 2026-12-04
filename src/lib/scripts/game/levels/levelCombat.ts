@@ -30,12 +30,12 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 xxxxxxxsx................xxxxxxx
 xxxxxxxzx................xxxxxxx
-xxa.........a.xxxxxxxxxx.xxxxxxx
+xxa...........xxxxxxxxxx.xxxxxxx
 xx...........xxxxxxyyyyy.yyyyyxx
 xx...........xxxxxx..........8xx
 xx...........xxxxxxyyyyyyyyyyyxx
 xxa.....6...axxxx..7..........xx
-xxxxxxxxxxxxlxxxx.xxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxx
 xxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxx
 xxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxx
 xx................xxxxxxxxxxxxxx
@@ -55,7 +55,7 @@ xx...........xxxxxxyyyyy.yyyyyxx
 xx...........xxxxxx7.........8xx
 xx...........xxxxxxyyyyyyyyyyyxx
 xxa.....c...axxxx..7.........8xx
-xxxxxxxxxxxxlxxxx.xxxxxxxxxxxxxx
+xxlxxxxxxxxxxxxxx.xxxxxxxxxxxxxx
 xxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxx
 xx................xxxxxxxxxxxxxx
 xx................xxxxxxxxxxxxxx
@@ -83,6 +83,6 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 		l: { kind: 'lava' },
 		b: { kind: 'spikes' },
 		c: { kind: 'runnerMan', health: 7, speed: 45 },
-		d: { kind: 'shooterMan', health: 7, facing: 1, speed: 0.35 },
+		d: { kind: 'shooterMan', health: 7, facing: 1, speed: 0.35, crazy: true },
 	},
 }
