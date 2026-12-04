@@ -4,7 +4,7 @@ export const LevelOrdeal: LevelDef = {
 	displayName: 'Ordeal',
 	phantaSpawnTime: 90,
 	turretShotTime: [4, 1, 1.5],
-	treasureSpawnTime: [5, 17, 28],
+	treasureSpawnTime: [5, 17, 19],
 	tiles: [
 		`
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -61,7 +61,7 @@ x1....x....................x...x
 x1....x.............t......x...x
 x11111x........................x
 x..............................x
-x........a...aaaa...a..........x
+x............aaaa..............x
 x........a..........a..........x
 xx.................8......x..9.x
 xllllllllllllllllllllllllllllllx
