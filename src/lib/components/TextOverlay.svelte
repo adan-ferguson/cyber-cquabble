@@ -56,6 +56,7 @@
   .text {
     position: absolute;
     transform: translate(-50%, -50%);
+    font-size: 0.5px;
     /*white-space: nowrap;*/
     pointer-events: none;
     letter-spacing: 0;

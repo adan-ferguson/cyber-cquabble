@@ -46,6 +46,17 @@ const songDefs = {
 		main: 'hurry.ogg',
 		loop: true,
 	},
+	gameOver: {
+		main: 'gameover.ogg',
+	},
+	cutscene: {
+		main: 'cutscene.ogg',
+		loop: true,
+	},
+	victory: {
+		main: 'victory.ogg',
+		loop: true,
+	},
 } satisfies Record<string, MusicDef>
 
 export type SongName = keyof typeof songDefs

@@ -171,6 +171,7 @@ export class GameController {
 			game,
 			gameOverController,
 		})
+		MusicPlayer.play('gameOver')
 	}
 	nextWave() {
 		if (!this.game) {
@@ -259,6 +260,7 @@ export class GameController {
 			kind: 'cutscene',
 			cutscene: this.#cutscene,
 		})
+		MusicPlayer.play('cutscene')
 		await this.#cutscene.events.finished.listenAsync()
 		this.app.stage.removeChild(this.#cutscene)
 		this.#cutscene = undefined

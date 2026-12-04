@@ -39,6 +39,7 @@
 	.play-area {
 		width: min(100%, calc(100dvh * 16 / 9));
 		aspect-ratio: 16 / 9;
+		font-size: 3.5cqh;
 		overflow: hidden;
 		container-type: size;
 		container-name: play-area;

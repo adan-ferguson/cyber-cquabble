@@ -52,6 +52,7 @@
     z-index: 10;
     color: black;
     pointer-events: none;
+    font-size: 3.5cqh;
     &.dark-mode {
       color: white;
     }
