@@ -35,8 +35,9 @@ export type TitlePhase = {
 	kind: 'title'
 }
 
-export type HighScoresPhase = {
-	kind: 'highscores'
+export type VictoryPhase = {
+	kind: 'victory'
+	game: Game
 }
 
 export type CutscenePhase = {
@@ -50,8 +51,8 @@ export type ScreenPhase =
 	| PostWavePhase
 	| GameOverPhase
 	| TitlePhase
-	| HighScoresPhase
 	| CutscenePhase
+	| VictoryPhase
 
 export type GameTestProps =
 	| {
@@ -235,13 +236,17 @@ export class GameController {
 			this.#showCutscene('loop2').then(() => this.nextWave())
 			return true
 		} else if (game.wave === 30) {
-			this.#showCutscene(getLoop3Id(game)).then(() => this.#congratulations())
+			this.#showCutscene(getLoop3Id(game)).then(() =>
+				this.setScreenPhase({
+					kind: 'victory',
+					game,
+				}),
+			)
 			return true
 		}
 		return false
 		function getLoop3Id(game: Game): CutsceneId {
-			const allTreasures = game.treasures.collectedCount === 30
-			if (allTreasures) {
+			if (game.treasures.allCollected) {
 				return 'loop3_best'
 			}
 			return 'loop3_worst'
@@ -260,8 +265,6 @@ export class GameController {
 		this.app.stage.removeChild(this.#cutscene)
 		this.#cutscene = undefined
 	}
-
-	#congratulations() {}
 
 	#initGame(wave = 1, attractMode: boolean = false) {
 		const game = new Game(wave, attractMode)

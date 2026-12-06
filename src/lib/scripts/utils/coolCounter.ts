@@ -19,8 +19,7 @@ export class CoolCounter {
 
 	set value(val: number) {
 		for (const { interval, cb } of this.#intervals.values()) {
-			const crossed = Math.abs(intervalsCrossed(interval, this.#value, val))
-
+			const crossed = intervalsCrossed(interval, this.#value, val)
 			for (let i = 0; i < crossed; i++) {
 				cb()
 			}

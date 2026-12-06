@@ -81,7 +81,7 @@ class Game {
 	}
 	continued() {
 		this.lives = STARTING_LIVES
-		this.targetScore.value = Math.ceil(this.targetScore.value / 2)
+		this.targetScore.setImmediately(0)
 		const checkpoint = Math.floor((this.wave - 1) / 10) * 10 + 1
 		this.wave = Math.max(checkpoint, this.wave - CONTINUE_PENALTY_WAVES)
 	}

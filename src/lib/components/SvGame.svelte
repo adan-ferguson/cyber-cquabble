@@ -10,6 +10,7 @@
   import TextOverlay from '#lib/components/TextOverlay.svelte'
   import PreWaveScreen from '#lib/components/PreWaveScreen.svelte'
   import CutsceneScreen from '#lib/components/CutsceneScreen.svelte'
+  import VictoryScreen from '#lib/components/VictoryScreen.svelte'
 
   const { testProps }: { testProps?: GameTestProps } = $props()
 
@@ -41,6 +42,8 @@
       <GameOverScreen {phase}></GameOverScreen>
     {:else if phase.kind === 'cutscene'}
       <CutsceneScreen {phase}></CutsceneScreen>
+    {:else if phase.kind === 'victory'}
+      <VictoryScreen {phase}></VictoryScreen>
     {/if}
   {/if}
 {:else}

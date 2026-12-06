@@ -45,5 +45,7 @@
 		container-name: play-area;
 		background-color: black;
 		position: relative;
+		user-select: none;
+		-webkit-user-select: none;
 	}
 </style>

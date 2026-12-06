@@ -5,6 +5,9 @@ export type LevelInfo = {
 
 export class TreasureManager {
 	#treasures = new Map<number, boolean>()
+	get allCollected() {
+		return this.collectedCount === 30
+	}
 	get collectedCount() {
 		return [...this.#treasures.values()].filter((v) => v).length
 	}

@@ -11,7 +11,7 @@ export class BossMan extends Man {
 	private state: State
 	constructor(level: LevelInstance) {
 		super(level, {
-			health: [24, 48, 96][level.loops - 1],
+			health: [24, 48, 1][level.loops - 1],
 			scale: 2,
 			facing: -1,
 		})
