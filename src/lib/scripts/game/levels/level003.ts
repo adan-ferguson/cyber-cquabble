@@ -4,6 +4,7 @@ export const Level003: LevelDef = {
 	displayName: 'Platform Picnic',
 	treasureSpawnTime: [5, 15, 22],
 	phantaSpawnTime: [30, 30, 32],
+	turretShotTime: 4,
 	tiles: [
 		`
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -48,7 +49,7 @@ xxllllllxxxxxxxxxxxllllxxlllllxx
 		`
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 x......................xxxxxxxxx
-x.............a.....c..x1....1xx
+x.............a.....a..x1....1xx
 x............xxxbbbxxx.xxb..bxxx
 x.1.....1.....1.....1x.xx.....xx
 x....................x.x......xx

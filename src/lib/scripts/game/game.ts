@@ -54,7 +54,7 @@ class Game {
 	constructor(wave: number = 1, attractMode: boolean = false) {
 		this.#attractMode = attractMode ? new AttractMode() : undefined
 		this.setWave(wave)
-		this.targetScore.addInterval(EXTRA_LIFE, () => {
+		this.rollingScore.addInterval(EXTRA_LIFE, () => {
 			SfxPlayer.play('extraLife')
 			this.lives++
 			this.extraLifeGained.emit()

@@ -2,7 +2,7 @@ import type { LevelDef } from '#lib/scripts/game/levelDef.ts'
 
 export const Level004: LevelDef = {
 	displayName: 'Lava Lake',
-	treasureSpawnTime: [10, 22, 16],
+	treasureSpawnTime: [5, 5, 5],
 	phantaSpawnTime: 35,
 	tiles: [
 		`
@@ -27,7 +27,7 @@ xllllllllllllllllllllllllllllllx
 `,
 		`
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-x..............................x
+xt.............................x
 x...........................s..x
 x.........................xxxxxx
 x..........................x..1x
@@ -36,13 +36,13 @@ x.............xx...............x
 x........xx...xx....xx.........x
 xlllll...xx.........xx.....x...x
 xxxxxx...xx................x...x
-x111xx...xx...b................x
+x111xx...xx...e................x
 x...xx........xx...............x
 x.............xx....xx.....x...x
 x...................xx.....x...x
 x........xx.........1x.....x...x
-x...xx...x1.........xx.....x...x
-x...xx...xx...xx....xx.....x.t.x
+x...xx...x1...e.....xx.....x...x
+x...xx...xx...xx....xx.....x...x
 xllllllllllllllllllllllllllllllx
 `,
 		`
@@ -76,5 +76,6 @@ xllllllllllllllllllllllllllllllx
 		b: { kind: 'runnerMan', health: 3 },
 		c: { kind: 'shooterMan', facing: -1 },
 		d: { kind: 'movingBlock', isX: true },
+		e: { kind: 'runnerMan' },
 	},
 }
