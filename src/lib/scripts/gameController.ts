@@ -241,13 +241,8 @@ export class GameController {
 		return false
 		function getLoop3Id(game: Game): CutsceneId {
 			const allTreasures = game.treasures.collectedCount === 30
-			const noContinues = game.continuesUsed === 0
-			if (allTreasures && noContinues) {
+			if (allTreasures) {
 				return 'loop3_best'
-			} else if (allTreasures) {
-				return 'loop3_all_treasures'
-			} else if (noContinues) {
-				return 'loop3_no_continues'
 			}
 			return 'loop3_worst'
 		}
