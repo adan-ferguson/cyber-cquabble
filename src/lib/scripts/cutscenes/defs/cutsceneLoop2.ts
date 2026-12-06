@@ -12,7 +12,7 @@ export function cutsceneLoop2(gc: GameController) {
 	const redMan = new ManActor({ color: 'red' })
 	const cutscene = new Cutscene(gc)
 	cutscene.timeline
-		.add(0, () => {
+		.add(2, () => {
 			princess.x = cutscene.width * 0.3
 			princess.y = 0
 			princess.run(-30)
@@ -21,11 +21,11 @@ export function cutsceneLoop2(gc: GameController) {
 			man.run(30)
 			cutscene.actorsLayer.addChild(princess, man)
 		})
-		.add(2, () => {
+		.add(1.2, () => {
 			princess.stand()
 			man.stand()
 		})
-		.add(3.2, () => {
+		.add(1.2, () => {
 			princess.removeFromParent()
 			cutscene.vfxLayerFront.addAnimation(particlesAnimation(princess.bounds, 'hotpink', 4, 12))
 			redMan.x = princess.x
@@ -34,32 +34,32 @@ export function cutsceneLoop2(gc: GameController) {
 			cutscene.actorsLayer.addChild(redMan)
 			man.jump(-24)
 		})
-		.add(4.4, () => {
+		.add(3.6, () => {
 			cutscene.setText('Surprise, it was me yet again.', redMan.position, 'red')
 		})
-		.add(8, () => {
+		.add(3, () => {
 			cutscene.setText('I, for one, am shocked.', man.position, 'cyan')
 		})
-		.add(11, () => {
+		.add(5, () => {
 			cutscene.setText(
 				"There's one more loop, and it's frankly unfair and annoying.",
 				redMan.position,
 				'red',
 			)
 		})
-		.add(16, () => {
+		.add(0.5, () => {
 			cutscene.clearText()
 			throwSpear()
 		})
-		.add(16.5, () => {
+		.add(1, () => {
 			redMan.jump(24)
 			throwSpear()
 		})
-		.add(17.52, () => {
+		.add(2, () => {
 			redMan.removeFromParent()
 			cutscene.vfxLayerFront.addAnimation(particlesAnimation(redMan.bounds, 'red', 4, 12))
 		})
-		.add(19.5, () => {
+		.add(0, () => {
 			cutscene.finish()
 		})
 	return cutscene

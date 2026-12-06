@@ -7,7 +7,7 @@ export function cutsceneLoop3Best(gc: GameController) {
 	const man = new ManActor({ color: 'cyan' })
 	const cutscene = new Cutscene(gc)
 	cutscene.timeline
-		.add(0, () => {
+		.add(2, () => {
 			princess.x = cutscene.width * 0.3
 			princess.y = 0
 			princess.run(-30)
@@ -16,17 +16,20 @@ export function cutsceneLoop3Best(gc: GameController) {
 			man.run(30)
 			cutscene.actorsLayer.addChild(princess, man)
 		})
-		.add(2, () => {
+		.add(0.5, () => {
 			princess.stand()
 			man.stand()
 		})
-		.add(2.4, () => {
-			cutscene.setText('I, the protagonist, am also a woman.', man.position, 'cyan')
+		.add(4, () => {
+			cutscene.setText('Plot Twist: I, the protagonist, am also a woman.', man.position, 'cyan')
 		})
-		.add(5.5, () => {
+		.add(4, () => {
 			cutscene.setText('Reflect on this and your biases.', man.position, 'cyan')
 		})
-		.add(8, () => {
+		.add(3, () => {
+			cutscene.clearText()
+		})
+		.add(0, () => {
 			cutscene.finish()
 		})
 	return cutscene

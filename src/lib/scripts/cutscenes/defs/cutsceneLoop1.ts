@@ -12,7 +12,7 @@ export function cutsceneLoop1(gc: GameController) {
 	const redMan = new ManActor({ color: 'red' })
 	const cutscene = new Cutscene(gc)
 	cutscene.timeline
-		.add(0, () => {
+		.add(2, () => {
 			princess.x = cutscene.width * 0.3
 			princess.y = 0
 			princess.run(-30)
@@ -21,11 +21,11 @@ export function cutsceneLoop1(gc: GameController) {
 			man.run(30)
 			cutscene.actorsLayer.addChild(princess, man)
 		})
-		.add(2, () => {
+		.add(1.2, () => {
 			princess.stand()
 			man.stand()
 		})
-		.add(3.2, () => {
+		.add(1.2, () => {
 			princess.removeFromParent()
 			cutscene.vfxLayerFront.addAnimation(particlesAnimation(princess.bounds, 'hotpink', 4, 12))
 			redMan.x = princess.x
@@ -34,24 +34,24 @@ export function cutsceneLoop1(gc: GameController) {
 			cutscene.actorsLayer.addChild(redMan)
 			man.jump(-24)
 		})
-		.add(4.4, () => {
+		.add(4, () => {
 			cutscene.setText(
 				'Sorry, this was an illusion devisut by...uh...I dunno, Dracula?',
 				redMan.position,
 				'red',
 			)
 		})
-		.add(8.4, () => {
+		.add(1.5, () => {
 			cutscene.setText('...', man.position, 'cyan')
 		})
-		.add(11.4, () => {
+		.add(4, () => {
 			cutscene.setText(
 				'Anyway, to save the princess, play the entire game again!',
 				redMan.position,
 				'red',
 			)
 		})
-		.add(15.5, () => {
+		.add(0.2, () => {
 			cutscene.clearText()
 			man.sprite.attack()
 			const origin = man.position
@@ -69,14 +69,14 @@ export function cutsceneLoop1(gc: GameController) {
 				}),
 			)
 		})
-		.add(15.7, () => {
+		.add(2.3, () => {
 			redMan.jump(24)
 		})
-		.add(18, () => {
+		.add(3, () => {
 			man.run(42)
 			redMan.run(42)
 		})
-		.add(21, () => {
+		.add(0, () => {
 			cutscene.finish()
 		})
 	return cutscene
