@@ -94,3 +94,13 @@ html {
 ul li {
   list-style: none;
 }
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  text-align: left;
+  column-gap: 1rem;
+  .value {
+    text-align: right;
+  }
+}

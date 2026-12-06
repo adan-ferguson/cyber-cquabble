@@ -42,6 +42,7 @@ class Game {
 	private pauseWasDown = false
 	paused = false
 	#attractMode: AttractMode | undefined
+	continuesUsed = 0
 	get activeEntities(): GameEntity[] {
 		return this.level?.entitiesManager.activeEntities ?? []
 	}
@@ -80,6 +81,7 @@ class Game {
 		this.wave = wave
 	}
 	continued() {
+		this.continuesUsed++
 		this.lives = STARTING_LIVES
 		this.targetScore.setImmediately(0)
 		const checkpoint = Math.floor((this.wave - 1) / 10) * 10 + 1

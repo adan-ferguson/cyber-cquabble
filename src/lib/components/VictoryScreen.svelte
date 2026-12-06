@@ -7,7 +7,10 @@
 <div class="mid-wave-overlay">
   <div class="crazy-text">Congratulations!</div>
   <div>You have completed a great game!</div>
-  <div>   Final Score: {game.score}</div>
-  <div>Continues Used: {game.wave}</div>
-  <div>        Lemons: <span class:crazy-text={game.treasures.allCollected}>{game.treasures.collectedCount} out of 30</span></div>
+  <br/>
+  <div class="stats">
+    <span>Final Score:</span><span class="value">{game.score.toString().padStart(12, '0')}</span>
+    <span>Continues Used:</span><span class="value">{game.continuesUsed}</span>
+    <span>Lemons:</span><span class="value" class:crazy-text={game.treasures.allCollected}>{game.treasures.collectedCount} out of 30</span>
+  </div>
 </div>

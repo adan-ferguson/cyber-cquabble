@@ -236,12 +236,13 @@ export class GameController {
 			this.#showCutscene('loop2').then(() => this.nextWave())
 			return true
 		} else if (game.wave === 30) {
-			this.#showCutscene(getLoop3Id(game)).then(() =>
+			this.#showCutscene(getLoop3Id(game)).then(() => {
 				this.setScreenPhase({
 					kind: 'victory',
 					game,
-				}),
-			)
+				})
+				MusicPlayer.play('victory')
+			})
 			return true
 		}
 		return false

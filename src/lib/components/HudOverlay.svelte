@@ -17,7 +17,7 @@
 
   onMount(() => {
     return gc.updated.listen(() => {
-      attractMode = gc.game?.isAttractMode
+      attractMode = gc.game?.isAttractMode ?? false
       score = gc.game?.score ?? 0
       wave = gc.game ? gc.game.wave.toString() : ""
       lives = gc.game?.lives ?? 0
