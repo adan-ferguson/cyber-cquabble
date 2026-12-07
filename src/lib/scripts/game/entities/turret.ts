@@ -67,7 +67,7 @@ export class Turret extends Enemy {
 			new Projectile(this.level, {
 				style: 'dot',
 				hitbox: { x: 2, y: 2 },
-				wallHitbox: { x: 2, y: 2 },
+				wallHitbox: { x: 0.1, y: 0.1 },
 				source: this,
 				lifetime: 10,
 				velX: Math.cos(angle) * SPEED,

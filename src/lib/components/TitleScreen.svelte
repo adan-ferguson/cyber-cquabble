@@ -2,6 +2,8 @@
 
   import {onMount} from 'svelte'
   import {getHighScores} from '#lib/scripts/game/highScores.ts'
+  import Game from '#lib/scripts/game/game.ts'
+  import {Consts} from '#lib/scripts/consts.ts'
 
   let creditsText = $state("Credits 999")
   let showText = $state(false)
@@ -39,7 +41,7 @@
     <div class="copy">
       <p>PRESENTED BY:</p>
       <p>KHANANAPHONE ELECTRONICS INC. LTD</p>
-      <p>EXTRA CQUABBLER EVERY <span class="crazy-text">25000 POINTS</span></p>
+      <p>EXTRA CQUABBLER EVERY <span class="crazy-text">{Consts.EXTRA_LIFE_EVERY} POINTS</span></p>
       <p>WASD + JK TO SHOOT, OR ARROWS + ZX TO SHOOT, OR USE A CONTROLLER</p>
     </div>
     <div class="credits">{creditsText}</div>

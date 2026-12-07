@@ -64,8 +64,9 @@ export type GameTestProps =
 			cutscene: CutsceneId
 	  }
 
-const SINGLE_LEVEL_TEST_MODE = false
+const SINGLE_LEVEL_TEST_MODE = true
 const ATTRACT_MODE_START_TIME = 12
+const TITLE_INPUT_DELAY = 0.75
 const ATTRACT_MODE_WAVE = 4
 
 export class GameController {
@@ -79,6 +80,7 @@ export class GameController {
 	private mainContainer: MainContainer
 	#cutscene: Cutscene | undefined
 	#attractModeTime = 0
+	#titleTime = 0
 	#buttonState: 'down' | 'up' | 'justPressed' = 'up'
 	static setup(app: Application, testProps?: GameTestProps) {
 		return new GameController(app, testProps)
@@ -121,8 +123,9 @@ export class GameController {
 			const { game } = this
 			if (!game) {
 				if (this.phase.kind === 'title') {
+					this.#titleTime += delta
 					this.#attractModeTime += delta
-					if (this.#buttonState === 'justPressed') {
+					if (this.#titleTime >= TITLE_INPUT_DELAY && this.#buttonState === 'justPressed') {
 						this.startGame()
 					}
 					if (this.#attractModeTime > ATTRACT_MODE_START_TIME) {
@@ -158,6 +161,7 @@ export class GameController {
 		this.game = undefined
 		this.#cutscene = undefined
 		this.#attractModeTime = 0
+		this.#titleTime = 0
 		this.phase = { kind: 'title' }
 		this.phaseChanged.emit(this.phase)
 	}

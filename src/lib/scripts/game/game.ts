@@ -11,8 +11,8 @@ import { SfxPlayer } from '#lib/scripts/audio/sfxPlayer.ts'
 import { CoolAudio, type PlaybackHandle } from '#lib/scripts/audio/coolAudio.ts'
 import { getInputState, type InputState } from '#lib/scripts/game/player/inputManager.ts'
 import { AttractMode } from '#lib/scripts/game/attractMode.ts'
+import { Consts } from '#lib/scripts/consts.ts'
 
-const EXTRA_LIFE = 25000
 const SCORE_ROLLING_SPEED = 4000
 const SCORE_ROLLING_PERCENT = 40
 const STARTING_LIVES = 5
@@ -43,6 +43,7 @@ class Game {
 	paused = false
 	#attractMode: AttractMode | undefined
 	continuesUsed = 0
+	deaths = 0
 	get activeEntities(): GameEntity[] {
 		return this.level?.entitiesManager.activeEntities ?? []
 	}
@@ -55,7 +56,7 @@ class Game {
 	constructor(wave: number = 1, attractMode: boolean = false) {
 		this.#attractMode = attractMode ? new AttractMode() : undefined
 		this.setWave(wave)
-		this.rollingScore.addInterval(EXTRA_LIFE, () => {
+		this.rollingScore.addInterval(Consts.EXTRA_LIFE_EVERY, () => {
 			SfxPlayer.play('extraLife')
 			this.lives++
 			this.extraLifeGained.emit()
@@ -84,6 +85,7 @@ class Game {
 		this.continuesUsed++
 		this.lives = STARTING_LIVES
 		this.targetScore.setImmediately(0)
+		this.rollingScore.setImmediately(0)
 		const checkpoint = Math.floor((this.wave - 1) / 10) * 10 + 1
 		this.wave = Math.max(checkpoint, this.wave - CONTINUE_PENALTY_WAVES)
 	}
@@ -125,6 +127,7 @@ class Game {
 			this.roundOutcome = 'playerDied'
 			this.screenFadeCountdown = new CoolCountdown(2, () => {
 				this.lives--
+				this.deaths++
 				this.playerDied.emit()
 			})
 		})
