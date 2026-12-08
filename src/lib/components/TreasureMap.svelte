@@ -1,10 +1,11 @@
 <script lang="ts">
   import type {TreasureManager} from '#lib/scripts/game/treasureManager.ts'
-  import treasureUrl from '#lib/assets/sprites/treasure.png'
+  import {asset} from '$app/paths'
   const { treasureManager, currentWave }:{
     treasureManager: TreasureManager,
     currentWave: number
   } = $props()
+  const treasureUrl = asset("assets/sprites/treasure.png")
 </script>
 
 <div>

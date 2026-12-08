@@ -2,8 +2,10 @@
 
   import {onMount} from 'svelte'
   import {Consts} from '#lib/scripts/consts.ts'
-  import logoUrl from '#lib/assets/logo.png'
-  import logoDxUrl from '#lib/assets/logodx.png'
+  import {asset} from '$app/paths'
+
+  const logoUrl = asset("assets/images/logo.png")
+  const logoDxUrl = asset("assets/images/logodx.png")
 
   let showText = $state(false)
 

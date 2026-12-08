@@ -1,13 +1,14 @@
 <script lang="ts">
 	import type { GameOverPhase } from "#lib/scripts/gameController.ts"
   import TreasureMap from '#lib/components/TreasureMap.svelte'
-  import selectedArrow from '#lib/assets/sprites/selected-arrow.png'
   import {CoolEvents} from '#lib/scripts/utils/coolEvents.ts'
   import {SfxPlayer} from '#lib/scripts/audio/sfxPlayer.ts'
+  import {asset} from '$app/paths'
   const { phase }: {
     phase: GameOverPhase
   } = $props()
 
+  const selectedArrow = asset("assets/sprites/selected-arrow.png")
   const goc = $derived(phase.gameOverController)
   const game = $derived(goc.gc.game!)
   let selected = $derived(goc.selectedIndex)

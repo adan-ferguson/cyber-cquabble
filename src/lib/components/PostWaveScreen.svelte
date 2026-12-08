@@ -1,7 +1,8 @@
 <script lang="ts">
   import type {PostWavePhase} from '#lib/scripts/gameController.ts'
-  import treasureUrl from '#lib/assets/sprites/treasure.png'
+  import {asset} from '$app/paths'
   const { phase }: { phase: PostWavePhase } = $props()
+  const treasureUrl = asset("assets/sprites/treasure.png")
 </script>
 <div class="mid-wave-overlay">
   <div>Wave {phase.wave} Complete</div>

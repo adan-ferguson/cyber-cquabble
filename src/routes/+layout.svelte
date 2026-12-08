@@ -1,8 +1,9 @@
 <script lang="ts">
 	import '../app.css'
-	import favicon from '#lib/assets/favicon.png'
-	import fabricTexture from '#lib/assets/45-degree-fabric-light.png'
 	import type { LayoutProps } from './$types'
+	import {asset} from '$app/paths'
+	const favicon = asset("favicon.png")
+	const fabricTexture = asset("assets/images/45-degree-fabric-light.png")
 	let { children }: LayoutProps = $props()
 </script>
 
