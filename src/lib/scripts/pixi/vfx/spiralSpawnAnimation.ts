@@ -3,6 +3,7 @@ import { XY } from '#lib/scripts/utils/XY.ts'
 import { Assets, Container, Sprite } from 'pixi.js'
 import { Consts } from '#lib/scripts/consts.ts'
 import { AssetUtils } from '#lib/scripts/pixi/assetUtils.ts'
+import { asset } from '$app/paths'
 
 type Options = {
 	onFinished: () => void
@@ -18,7 +19,7 @@ type Options = {
 const r = Math.round
 
 AssetUtils.requestPreload({
-	src: `assets/sprites/x.png`,
+	src: asset(`assets/sprites/x.png`),
 	alias: `x`,
 })
 

@@ -7,14 +7,15 @@ import { CoolCounter } from '#lib/scripts/utils/coolCounter.ts'
 import { VfxAnimation } from '#lib/scripts/pixi/vfx/vfxAnimation.ts'
 import { Random } from '#lib/scripts/utils/random.ts'
 import { spiralSpawnAnimation } from '#lib/scripts/pixi/vfx/spiralSpawnAnimation.ts'
+import { asset } from '$app/paths'
 
 AssetUtils.requestPreload({
 	alias: 'phanta',
-	src: 'assets/sprites/sparky.png',
+	src: asset('assets/sprites/sparky.png'),
 })
 AssetUtils.requestPreload({
 	alias: 'phantameh',
-	src: 'assets/sprites/sparkymeh.png',
+	src: asset('assets/sprites/sparkymeh.png'),
 })
 
 const SMOKE_EMIT_INTERVAL = 0.35

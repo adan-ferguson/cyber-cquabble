@@ -3,9 +3,10 @@ import type { LevelInstance } from '#lib/scripts/game/levelInstance.ts'
 import { Consts } from '#lib/scripts/consts.ts'
 import { AssetUtils } from '#lib/scripts/pixi/assetUtils.ts'
 import { ThinFloor } from '#lib/scripts/game/thinFloor.ts'
+import { asset } from '$app/paths'
 
 AssetUtils.requestPreload({
-	src: `assets/sprites/spike.png`,
+	src: asset(`assets/sprites/spike.png`),
 	alias: `spike`,
 })
 

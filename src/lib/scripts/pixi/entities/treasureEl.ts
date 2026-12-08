@@ -4,9 +4,10 @@ import type { GameController } from '#lib/scripts/gameController.ts'
 import type { Treasure } from '#lib/scripts/game/treasure.ts'
 import { Assets, Sprite } from 'pixi.js'
 import { SfxPlayer } from '#lib/scripts/audio/sfxPlayer.ts'
+import treasureUrl from '#lib/assets/sprites/treasure.png'
 
 AssetUtils.requestPreload({
-	src: `assets/sprites/treasure.png`,
+	src: treasureUrl,
 	alias: `treasure`,
 })
 

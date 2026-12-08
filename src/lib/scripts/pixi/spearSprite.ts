@@ -8,9 +8,17 @@ import {
 } from 'pixi.js'
 import { AssetUtils } from '#lib/scripts/pixi/assetUtils.ts'
 import type { ProjectileStyle } from '#lib/scripts/game/projectile.ts'
+import { asset } from '$app/paths'
 
-rp('small')
-rp('large')
+AssetUtils.requestPreload({
+	src: asset(`assets/sprites/projectile_small.json`),
+	alias: `projectile_small`,
+})
+
+AssetUtils.requestPreload({
+	src: asset(`assets/sprites/projectile_large.json`),
+	alias: `projectile_large`,
+})
 
 const frames: Map<ProjectileStyle, Texture<TextureSource<any>>[]> = new Map()
 
@@ -18,13 +26,6 @@ type Options = {
 	style: ProjectileStyle
 	angle: number
 	tint: ColorSource
-}
-
-function rp(style: ProjectileStyle) {
-	AssetUtils.requestPreload({
-		src: `assets/sprites/projectile_${style}.json`,
-		alias: `projectile_${style}`,
-	})
 }
 
 export const SpearSprite = {

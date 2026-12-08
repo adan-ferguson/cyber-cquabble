@@ -4,7 +4,7 @@ canvas {
 
 @font-face {
   font-family: 'Silkscreen';
-  src: url('assets/fonts/Silkscreen-Regular.ttf') format('truetype');
+  src: url('./lib/assets/fonts/Silkscreen-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -12,7 +12,7 @@ canvas {
 
 @font-face {
   font-family: 'Silkscreen';
-  src: url('assets/fonts/Silkscreen-Bold.ttf') format('truetype');
+  src: url('./lib/assets/fonts/Silkscreen-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;

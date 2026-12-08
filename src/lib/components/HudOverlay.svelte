@@ -2,6 +2,7 @@
 
   import type {GameController} from '#lib/scripts/gameController.ts'
   import {onMount} from 'svelte'
+  import manIconUrl from '#lib/assets/sprites/man-icon.png'
 
   const { gc }: {gc: GameController } = $props()
 
@@ -38,7 +39,7 @@
   <div class="bottom" style:visibility={gameOn && !attractMode ? 'visible' : 'hidden'}>
     <div class="lives-and-score">
       {lives}x
-      <img src="assets/sprites/man-icon.png" alt="Lives">
+      <img src={manIconUrl} alt="Lives">
       {scoreDisplay}
     </div>
     <div>

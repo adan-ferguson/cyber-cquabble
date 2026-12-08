@@ -2,6 +2,8 @@
 
   import {onMount} from 'svelte'
   import {Consts} from '#lib/scripts/consts.ts'
+  import logoUrl from '#lib/assets/logo.png'
+  import logoDxUrl from '#lib/assets/logodx.png'
 
   let showText = $state(false)
 
@@ -18,12 +20,12 @@
     <div class="logo-frame">
       <img
         class="logo"
-        src="assets/logo.png"
+        src={logoUrl}
         alt="Khananaphone Electronics"
       />
       <img
         class="dx-stamp"
-        src="assets/logodx.png"
+        src={logoDxUrl}
         alt="DX Stamp"
       />
     </div>

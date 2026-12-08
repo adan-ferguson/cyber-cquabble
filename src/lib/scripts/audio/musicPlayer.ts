@@ -1,4 +1,17 @@
 import { CoolAudio } from '#lib/scripts/audio/coolAudio.ts'
+import bossfightLeadin from '#lib/assets/music/bossfightleadin.ogg'
+import bossfight from '#lib/assets/music/bossfight.ogg'
+import spawn from '#lib/assets/music/spawn.ogg'
+import stage1 from '#lib/assets/music/stage1-v2.ogg'
+import stage1Fast from '#lib/assets/music/stage1-v2-fast.ogg'
+import stage2 from '#lib/assets/music/stage2.ogg'
+import stage3 from '#lib/assets/music/stage3-v2.ogg'
+import stage3Fast from '#lib/assets/music/stage3-v2-fast.ogg'
+import stage2Fast from '#lib/assets/music/stage2fast.ogg'
+import hurry from '#lib/assets/music/hurry.ogg'
+import gameOver from '#lib/assets/music/gameover.ogg'
+import cutscene from '#lib/assets/music/cutscene.ogg'
+import victory from '#lib/assets/music/victory.ogg'
 
 type Music = {
 	leadin?: AudioBuffer
@@ -18,43 +31,43 @@ type MusicDef = {
 
 const songDefs = {
 	bossfight: {
-		leadin: 'bossfightleadin.ogg',
-		main: 'bossfight.ogg',
+		leadin: bossfightLeadin,
+		main: bossfight,
 		loop: true,
 		volume: 1.2,
 	},
 	spawn: {
-		main: 'spawn.ogg',
+		main: spawn,
 	},
 	level1: {
-		main: 'stage1-v2.ogg',
-		fast: 'stage1-v2-fast.ogg',
+		main: stage1,
+		fast: stage1Fast,
 		loop: true,
 	},
 	level2: {
-		main: 'stage2.ogg',
-		fast: 'stage2fast.ogg',
+		main: stage2,
+		fast: stage2Fast,
 		loop: true,
 		volume: 1.25,
 	},
 	level3: {
-		main: 'stage3-v2.ogg',
-		fast: 'stage3-v2-fast.ogg',
+		main: stage3,
+		fast: stage3Fast,
 		loop: true,
 	},
 	hurry: {
-		main: 'hurry.ogg',
+		main: hurry,
 		loop: true,
 	},
 	gameOver: {
-		main: 'gameover.ogg',
+		main: gameOver,
 	},
 	cutscene: {
-		main: 'cutscene.ogg',
+		main: cutscene,
 		loop: true,
 	},
 	victory: {
-		main: 'victory.ogg',
+		main: victory,
 		loop: true,
 	},
 } satisfies Record<string, MusicDef>
@@ -69,15 +82,14 @@ const SONG_CHANNEL = 'song'
 
 export const MusicPlayer = {
 	async preload() {
-		const toUrl = (filename: string) => `assets/music/${filename}`
 		await Promise.all([
 			...Object.keys(songDefs).map(async (key) => {
 				const name = key as SongName
 				const def = songDefs[name] as MusicDef
 				const [leadin, main, fast] = await Promise.all([
-					def.leadin ? CoolAudio.loadBuffer(toUrl(def.leadin)) : undefined,
-					CoolAudio.loadBuffer(toUrl(def.main)),
-					def.fast ? CoolAudio.loadBuffer(toUrl(def.fast)) : undefined,
+					def.leadin ? CoolAudio.loadBuffer(def.leadin) : undefined,
+					CoolAudio.loadBuffer(def.main),
+					def.fast ? CoolAudio.loadBuffer(def.fast) : undefined,
 				])
 				songCache.set(name as SongName, {
 					leadin,

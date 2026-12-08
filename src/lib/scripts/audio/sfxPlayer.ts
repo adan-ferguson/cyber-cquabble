@@ -1,4 +1,18 @@
 import { CoolAudio } from '#lib/scripts/audio/coolAudio.ts'
+import bossAttack from '#lib/assets/sfx/bossattack.ogg'
+import bossKill from '#lib/assets/sfx/bosskill.ogg'
+import damage from '#lib/assets/sfx/damage2.ogg'
+import enemyDeath from '#lib/assets/sfx/damage.ogg'
+import playerDeath from '#lib/assets/sfx/dead.ogg'
+import enemyShoot from '#lib/assets/sfx/playershoot.ogg'
+import jumpGround from '#lib/assets/sfx/jump1.ogg'
+import jumpAir from '#lib/assets/sfx/jump2.ogg'
+import land from '#lib/assets/sfx/land2.ogg'
+import win from '#lib/assets/sfx/win.ogg'
+import scoreCounting from '#lib/assets/sfx/scorecount.ogg'
+import treasure from '#lib/assets/sfx/treasure.ogg'
+import extraLife from '#lib/assets/sfx/extralife.ogg'
+import projhit from '#lib/assets/sfx/enemyshoot.ogg'
 
 type Sfx = {
 	buffer: AudioBuffer
@@ -8,28 +22,28 @@ type Sfx = {
 }
 
 type SfxDef = {
-	filename: string
+	url: string
 	duration?: number
 	volume?: number
 	loop?: boolean
 }
 
 const sfxDefs = {
-	bossAttack: { filename: 'bossattack.ogg' },
-	bossKill: { filename: 'bosskill.ogg' },
-	damage: { filename: 'damage2.ogg' },
-	enemyDeath: { filename: 'damage.ogg', volume: 0.7 },
-	playerDeath: { filename: 'dead.ogg' },
-	enemyShoot: { filename: 'playershoot.ogg' },
-	playerShoot: { filename: 'playershoot.ogg', volume: 0.7 },
-	jumpGround: { filename: 'jump1.ogg', volume: 0.5 },
-	jumpAir: { filename: 'jump2.ogg', volume: 0.5 },
-	land: { filename: 'land2.ogg', volume: 0.4 },
-	win: { filename: 'win.ogg' },
-	scoreCounting: { filename: 'scorecount.ogg', loop: true },
-	treasure: { filename: 'treasure.ogg' },
-	extraLife: { filename: 'extralife.ogg', volume: 0.8 },
-	projhit: { filename: 'enemyshoot.ogg' },
+	bossAttack: { url: bossAttack },
+	bossKill: { url: bossKill },
+	damage: { url: damage },
+	enemyDeath: { url: enemyDeath, volume: 0.7 },
+	playerDeath: { url: playerDeath },
+	enemyShoot: { url: enemyShoot },
+	playerShoot: { url: enemyShoot, volume: 0.7 },
+	jumpGround: { url: jumpGround, volume: 0.5 },
+	jumpAir: { url: jumpAir, volume: 0.5 },
+	land: { url: land, volume: 0.4 },
+	win: { url: win },
+	scoreCounting: { url: scoreCounting, loop: true },
+	treasure: { url: treasure },
+	extraLife: { url: extraLife, volume: 0.8 },
+	projhit: { url: projhit },
 } satisfies Record<string, SfxDef>
 
 type SfxName = keyof typeof sfxDefs
@@ -44,7 +58,7 @@ export const SfxPlayer = {
 			...Object.keys(sfxDefs).map(async (key) => {
 				const name = key as SfxName
 				const def = sfxDefs[name] as SfxDef
-				const buffer = await CoolAudio.loadBuffer(`assets/sfx/${def.filename}`)
+				const buffer = await CoolAudio.loadBuffer(def.url)
 				sfxCache.set(name as SfxName, {
 					buffer,
 					duration: def.duration,

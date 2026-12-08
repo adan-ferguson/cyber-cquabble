@@ -1,12 +1,13 @@
 import { GameEntityEl } from '#lib/scripts/pixi/entities/gameEntityEl.ts'
 import type { GameController } from '#lib/scripts/gameController.ts'
 import type { MovingBlock } from '#lib/scripts/game/entities/movingBlock.ts'
-import { Assets, Graphics, Sprite } from 'pixi.js'
+import { Graphics } from 'pixi.js'
 import { AssetUtils } from '#lib/scripts/pixi/assetUtils.ts'
 import { SpikesRotatingSprite } from '#lib/scripts/pixi/entities/spikesEl.ts'
+import { asset } from '$app/paths'
 
 AssetUtils.requestPreload({
-	src: `assets/sprites/spike.png`,
+	src: asset(`assets/sprites/spike.png`),
 	alias: `spike`,
 })
 

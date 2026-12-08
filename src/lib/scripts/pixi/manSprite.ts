@@ -1,9 +1,10 @@
 import { AssetUtils } from '#lib/scripts/pixi/assetUtils.ts'
+import { asset } from '$app/paths'
 import { AnimatedSprite, Assets, type Spritesheet, type Texture } from 'pixi.js'
 
 AssetUtils.requestPreload({
 	alias: 'man-spritesheet',
-	src: 'assets/sprites/man.json',
+	src: asset('assets/sprites/man.json'),
 })
 
 export type AnimationDef = {

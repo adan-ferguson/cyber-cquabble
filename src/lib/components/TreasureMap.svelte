@@ -1,5 +1,6 @@
 <script lang="ts">
   import type {TreasureManager} from '#lib/scripts/game/treasureManager.ts'
+  import treasureUrl from '#lib/assets/sprites/treasure.png'
   const { treasureManager, currentWave }:{
     treasureManager: TreasureManager,
     currentWave: number
@@ -12,7 +13,7 @@
       {#each row as level, j (j)}
         <div class="treasure-cell" class:current={level.wave === currentWave}>
           {#if level.treasureFound}
-            <img class="treasure found" src="assets/sprites/treasure.png" alt="treasure"/>
+            <img class="treasure found" src={treasureUrl} alt="treasure"/>
           {/if}
         </div>
       {/each}
