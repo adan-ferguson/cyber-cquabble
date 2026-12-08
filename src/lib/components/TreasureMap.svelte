@@ -12,7 +12,7 @@
       {#each row as level, j (j)}
         <div class="treasure-cell" class:current={level.wave === currentWave}>
           {#if level.treasureFound}
-            <img class="treasure found" src="/assets/sprites/treasure.png" alt="treasure"/>
+            <img class="treasure found" src="assets/sprites/treasure.png" alt="treasure"/>
           {/if}
         </div>
       {/each}

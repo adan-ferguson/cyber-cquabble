@@ -69,7 +69,7 @@ const SONG_CHANNEL = 'song'
 
 export const MusicPlayer = {
 	async preload() {
-		const toUrl = (filename: string) => `/assets/music/${filename}`
+		const toUrl = (filename: string) => `assets/music/${filename}`
 		await Promise.all([
 			...Object.keys(songDefs).map(async (key) => {
 				const name = key as SongName

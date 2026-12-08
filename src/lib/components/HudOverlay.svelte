@@ -38,7 +38,7 @@
   <div class="bottom" style:visibility={gameOn && !attractMode ? 'visible' : 'hidden'}>
     <div class="lives-and-score">
       {lives}x
-      <img src="/assets/sprites/man-icon.png" alt="Lives">
+      <img src="assets/sprites/man-icon.png" alt="Lives">
       {scoreDisplay}
     </div>
     <div>

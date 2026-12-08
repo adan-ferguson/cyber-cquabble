@@ -1,11 +1,11 @@
-import { Assets, type ColorSource, Graphics, Sprite } from 'pixi.js'
+import { type ColorSource, Graphics } from 'pixi.js'
 import type { LevelInstance } from '#lib/scripts/game/levelInstance.ts'
 import { Consts } from '#lib/scripts/consts.ts'
 import { AssetUtils } from '#lib/scripts/pixi/assetUtils.ts'
 import { ThinFloor } from '#lib/scripts/game/thinFloor.ts'
 
 AssetUtils.requestPreload({
-	src: `/assets/sprites/spike.png`,
+	src: `assets/sprites/spike.png`,
 	alias: `spike`,
 })
 

@@ -18,12 +18,12 @@
     <div class="logo-frame">
       <img
         class="logo"
-        src="/assets/logo.png"
+        src="assets/logo.png"
         alt="Khananaphone Electronics"
       />
       <img
         class="dx-stamp"
-        src="/assets/logodx.png"
+        src="assets/logodx.png"
         alt="DX Stamp"
       />
     </div>

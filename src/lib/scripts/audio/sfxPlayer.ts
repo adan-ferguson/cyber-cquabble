@@ -44,7 +44,7 @@ export const SfxPlayer = {
 			...Object.keys(sfxDefs).map(async (key) => {
 				const name = key as SfxName
 				const def = sfxDefs[name] as SfxDef
-				const buffer = await CoolAudio.loadBuffer(`/assets/sfx/${def.filename}`)
+				const buffer = await CoolAudio.loadBuffer(`assets/sfx/${def.filename}`)
 				sfxCache.set(name as SfxName, {
 					buffer,
 					duration: def.duration,

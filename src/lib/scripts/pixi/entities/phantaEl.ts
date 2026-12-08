@@ -10,11 +10,11 @@ import { spiralSpawnAnimation } from '#lib/scripts/pixi/vfx/spiralSpawnAnimation
 
 AssetUtils.requestPreload({
 	alias: 'phanta',
-	src: '/assets/sprites/sparky.png',
+	src: 'assets/sprites/sparky.png',
 })
 AssetUtils.requestPreload({
 	alias: 'phantameh',
-	src: '/assets/sprites/sparkymeh.png',
+	src: 'assets/sprites/sparkymeh.png',
 })
 
 const SMOKE_EMIT_INTERVAL = 0.35

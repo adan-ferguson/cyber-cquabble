@@ -3,7 +3,7 @@ import { AnimatedSprite, Assets, type Spritesheet, type Texture } from 'pixi.js'
 
 AssetUtils.requestPreload({
 	alias: 'man-spritesheet',
-	src: '/assets/sprites/man.json',
+	src: 'assets/sprites/man.json',
 })
 
 export type AnimationDef = {

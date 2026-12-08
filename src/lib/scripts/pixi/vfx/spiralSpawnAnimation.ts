@@ -18,7 +18,7 @@ type Options = {
 const r = Math.round
 
 AssetUtils.requestPreload({
-	src: `/assets/sprites/x.png`,
+	src: `assets/sprites/x.png`,
 	alias: `x`,
 })
 

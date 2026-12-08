@@ -6,7 +6,7 @@ import { Assets, Sprite } from 'pixi.js'
 import { SfxPlayer } from '#lib/scripts/audio/sfxPlayer.ts'
 
 AssetUtils.requestPreload({
-	src: `/assets/sprites/treasure.png`,
+	src: `assets/sprites/treasure.png`,
 	alias: `treasure`,
 })
 

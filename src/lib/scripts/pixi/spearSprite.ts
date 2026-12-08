@@ -22,7 +22,7 @@ type Options = {
 
 function rp(style: ProjectileStyle) {
 	AssetUtils.requestPreload({
-		src: `/assets/sprites/projectile_${style}.json`,
+		src: `assets/sprites/projectile_${style}.json`,
 		alias: `projectile_${style}`,
 	})
 }

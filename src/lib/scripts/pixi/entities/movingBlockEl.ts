@@ -6,7 +6,7 @@ import { AssetUtils } from '#lib/scripts/pixi/assetUtils.ts'
 import { SpikesRotatingSprite } from '#lib/scripts/pixi/entities/spikesEl.ts'
 
 AssetUtils.requestPreload({
-	src: `/assets/sprites/spike.png`,
+	src: `assets/sprites/spike.png`,
 	alias: `spike`,
 })
 

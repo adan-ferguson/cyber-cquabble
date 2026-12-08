@@ -5,7 +5,7 @@
 <div class="mid-wave-overlay">
   <div>Wave {phase.wave} Complete</div>
   <div>Wave Bonus: {phase.bonuses.waveBonus}</div>
-  <div><img class="treasure" src="/assets/sprites/treasure.png" alt="treasure"/> Bonus: {phase.bonuses.treasureBonus}</div>
+  <div><img class="treasure" src="assets/sprites/treasure.png" alt="treasure"/> Bonus: {phase.bonuses.treasureBonus}</div>
 </div>
 
 <style>
