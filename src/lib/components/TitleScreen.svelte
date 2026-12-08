@@ -1,30 +1,14 @@
 <script lang="ts">
 
   import {onMount} from 'svelte'
-  import {getHighScores} from '#lib/scripts/game/highScores.ts'
-  import Game from '#lib/scripts/game/game.ts'
   import {Consts} from '#lib/scripts/consts.ts'
 
-  let creditsText = $state("Credits 999")
   let showText = $state(false)
-  let attractModeState = $state(0)
 
   onMount(() => {
-    const j = setInterval(() => {
-      attractModeState++
-      attractModeState %= 2
-      if(attractModeState == 0){
-        creditsText = "Press Start"
-      }else if(attractModeState == 1){
-        creditsText = "Credits 999"
-      }
-    }, 2000)
     setTimeout(() => {
       showText = true
     }, 1000)
-    return () => {
-      clearInterval(j)
-    }
   })
 
 </script>
@@ -36,15 +20,20 @@
       src="/assets/logo.png"
       alt="Khananaphone Electronics"
     />
+    <img
+      class="dx-stamp"
+      src="/assets/logodx.png"
+      alt="DX Stamp"
+    />
   </div>
   {#if showText}
     <div class="copy">
-      <p>PRESENTED BY:</p>
-      <p>KHANANAPHONE ELECTRONICS INC. LTD</p>
       <p>EXTRA CQUABBLER EVERY <span class="crazy-text">{Consts.EXTRA_LIFE_EVERY} POINTS</span></p>
-      <p>WASD + JK TO SHOOT, OR ARROWS + ZX TO SHOOT, OR USE A CONTROLLER</p>
+      <p>WASD TO MOVE + J/K TO JUMP/SHOOT</p>
+      <p>OR ARROWS TO MOVE + Z/X TO JUMP/SHOOT</p>
+      <p>OR USE A CONTROLLER</p>
     </div>
-    <div class="credits">{creditsText}</div>
+    <div class="credits">Press Any Button To Start</div>
   {/if}
 </div>
 
@@ -117,6 +106,32 @@
 
     to {
       transform: translateX(0);
+    }
+  }
+
+  .dx-stamp {
+    position: absolute;
+    width: 16cqh;
+    height: 16cqh;
+    right: 2cqh;
+    bottom: 2cqh;
+
+    font-size: 6cqh;
+    font-weight: bold;
+    color: white;
+
+    clip-path: inset(0 100% 0 0);
+    animation: dx-stamp-wipe 450ms steps(6, end) 900ms both;
+    image-rendering: pixelated;
+  }
+
+  @keyframes dx-stamp-wipe {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+      clip-path: inset(0 0 0 0);
     }
   }
 
