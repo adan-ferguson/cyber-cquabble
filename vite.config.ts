@@ -3,6 +3,8 @@ import { playwright } from '@vitest/browser-playwright'
 import adapter from '@sveltejs/adapter-static'
 import { sveltekit } from '@sveltejs/kit/vite'
 
+const debugBuild = true // process.env.DEBUG_BUILD === 'true'
+
 export default defineConfig({
 	plugins: [
 		sveltekit({
@@ -16,6 +18,10 @@ export default defineConfig({
 			}),
 		}),
 	],
+	build: {
+		sourcemap: debugBuild,
+		minify: debugBuild ? false : 'esbuild',
+	},
 	test: {
 		expect: { requireAssertions: true },
 		projects: [
