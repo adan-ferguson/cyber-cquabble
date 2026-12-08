@@ -1,30 +1,37 @@
 import { defineConfig } from 'vitest/config'
 import { playwright } from '@vitest/browser-playwright'
-import adapter from '@sveltejs/adapter-static'
 import { sveltekit } from '@sveltejs/kit/vite'
+import vercelAdapter from '@sveltejs/adapter-vercel'
+import staticAdapter from '@sveltejs/adapter-static'
 
-const debugBuild = true // process.env.DEBUG_BUILD === 'true'
+const adapterType = process.env.ADAPTER
+const adapter = adapterType === 'static' ? makeStaticAdapter() : makeVercelAdapter()
+
+function makeStaticAdapter() {
+	return staticAdapter({
+		// default options are shown. On some platforms
+		// these options are set automatically — see below
+		pages: 'build',
+		assets: 'build',
+		fallback: 'index.html',
+		precompress: false,
+		strict: false,
+	})
+}
+
+function makeVercelAdapter() {
+	return vercelAdapter()
+}
 
 export default defineConfig({
 	plugins: [
 		sveltekit({
-			compilerOptions: {
-				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
-				runes: ({ filename }) =>
-					filename.split(/[/\\]/).includes('node_modules') ? undefined : true,
-			},
+			adapter,
 			paths: {
 				relative: true,
 			},
-			adapter: adapter({
-				fallback: 'index.html',
-			}),
 		}),
 	],
-	build: {
-		sourcemap: debugBuild,
-		minify: debugBuild ? false : 'esbuild',
-	},
 	test: {
 		expect: { requireAssertions: true },
 		projects: [

@@ -1,18 +1,19 @@
 import { CoolAudio } from '#lib/scripts/audio/coolAudio.ts'
-import bossAttack from '#lib/assets/sfx/bossattack.ogg'
-import bossKill from '#lib/assets/sfx/bosskill.ogg'
-import damage from '#lib/assets/sfx/damage2.ogg'
-import enemyDeath from '#lib/assets/sfx/damage.ogg'
-import playerDeath from '#lib/assets/sfx/dead.ogg'
-import enemyShoot from '#lib/assets/sfx/playershoot.ogg'
-import jumpGround from '#lib/assets/sfx/jump1.ogg'
-import jumpAir from '#lib/assets/sfx/jump2.ogg'
-import land from '#lib/assets/sfx/land2.ogg'
-import win from '#lib/assets/sfx/win.ogg'
-import scoreCounting from '#lib/assets/sfx/scorecount.ogg'
-import treasure from '#lib/assets/sfx/treasure.ogg'
-import extraLife from '#lib/assets/sfx/extralife.ogg'
-import projhit from '#lib/assets/sfx/enemyshoot.ogg'
+import { asset } from '$app/paths'
+const bossAttack = asset('assets/sfx/bossattack.ogg')
+const bossKill = asset('assets/sfx/bosskill.ogg')
+const damage = asset('assets/sfx/damage2.ogg')
+const enemyDeath = asset('assets/sfx/damage.ogg')
+const playerDeath = asset('assets/sfx/dead.ogg')
+const enemyShoot = asset('assets/sfx/playershoot.ogg')
+const jumpGround = asset('assets/sfx/jump1.ogg')
+const jumpAir = asset('assets/sfx/jump2.ogg')
+const land = asset('assets/sfx/land2.ogg')
+const win = asset('assets/sfx/win.ogg')
+const scoreCounting = asset('assets/sfx/scorecount.ogg')
+const treasure = asset('assets/sfx/treasure.ogg')
+const extraLife = asset('assets/sfx/extralife.ogg')
+const projhit = asset('assets/sfx/enemyshoot.ogg')
 
 type Sfx = {
 	buffer: AudioBuffer

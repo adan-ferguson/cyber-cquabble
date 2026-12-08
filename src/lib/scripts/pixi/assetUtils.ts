@@ -8,7 +8,6 @@ export const AssetUtils = {
 		await Assets.load(toPreload)
 	},
 	requestPreload(asset: UnresolvedAsset) {
-		debugger
 		toPreload.push(asset)
 	},
 }

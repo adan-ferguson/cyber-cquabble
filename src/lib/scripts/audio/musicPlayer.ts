@@ -1,17 +1,18 @@
 import { CoolAudio } from '#lib/scripts/audio/coolAudio.ts'
-import bossfightLeadin from '#lib/assets/music/bossfightleadin.ogg'
-import bossfight from '#lib/assets/music/bossfight.ogg'
-import spawn from '#lib/assets/music/spawn.ogg'
-import stage1 from '#lib/assets/music/stage1-v2.ogg'
-import stage1Fast from '#lib/assets/music/stage1-v2-fast.ogg'
-import stage2 from '#lib/assets/music/stage2.ogg'
-import stage3 from '#lib/assets/music/stage3-v2.ogg'
-import stage3Fast from '#lib/assets/music/stage3-v2-fast.ogg'
-import stage2Fast from '#lib/assets/music/stage2fast.ogg'
-import hurry from '#lib/assets/music/hurry.ogg'
-import gameOver from '#lib/assets/music/gameover.ogg'
-import cutscene from '#lib/assets/music/cutscene.ogg'
-import victory from '#lib/assets/music/victory.ogg'
+import { asset } from '$app/paths'
+const bossfightLeadin = asset('assets/music/bossfightleadin.ogg')
+const bossfight = asset('assets/music/bossfight.ogg')
+const spawn = asset('assets/music/spawn.ogg')
+const stage1 = asset('assets/music/stage1-v2.ogg')
+const stage1Fast = asset('assets/music/stage1-v2-fast.ogg')
+const stage2 = asset('assets/music/stage2.ogg')
+const stage3 = asset('assets/music/stage3-v2.ogg')
+const stage3Fast = asset('assets/music/stage3-v2-fast.ogg')
+const stage2Fast = asset('assets/music/stage2fast.ogg')
+const hurry = asset('assets/music/hurry.ogg')
+const gameOver = asset('assets/music/gameover.ogg')
+const cutscene = asset('assets/music/cutscene.ogg')
+const victory = asset('assets/music/victory.ogg')
 
 type Music = {
 	leadin?: AudioBuffer
