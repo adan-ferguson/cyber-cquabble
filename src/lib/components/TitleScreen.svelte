@@ -8,23 +8,25 @@
   onMount(() => {
     setTimeout(() => {
       showText = true
-    }, 1000)
+    }, 1500)
   })
 
 </script>
 
 <div class="cover-everything main">
   <div class="logo-window">
-    <img
-      class="logo"
-      src="/assets/logo.png"
-      alt="Khananaphone Electronics"
-    />
-    <img
-      class="dx-stamp"
-      src="/assets/logodx.png"
-      alt="DX Stamp"
-    />
+    <div class="logo-frame">
+      <img
+        class="logo"
+        src="/assets/logo.png"
+        alt="Khananaphone Electronics"
+      />
+      <img
+        class="dx-stamp"
+        src="/assets/logodx.png"
+        alt="DX Stamp"
+      />
+    </div>
   </div>
   {#if showText}
     <div class="copy">
@@ -59,20 +61,32 @@
     animation: logo-window-wipe 900ms steps(12, end) both;
   }
 
-  .logo {
-    display: block;
-
+  .logo-frame {
+    position: relative;
+    width: max-content;
     height: 100%;
-    width: auto;
-
-    max-height: 100%;
-
-    object-fit: contain;
-    object-position: center;
-
-    image-rendering: pixelated;
 
     animation: logo-reveal 900ms steps(12, end) both;
+
+    .logo {
+      display: block;
+      height: 100%;
+      width: auto;
+      max-height: 100%;
+      image-rendering: pixelated;
+    }
+
+    .dx-stamp {
+      position: absolute;
+      width: 16cqh;
+      height: 16cqh;
+      right: 2cqh;
+      bottom: 2cqh;
+
+      clip-path: inset(0 100% 0 0);
+      animation: dx-stamp-wipe 450ms steps(6, end) 900ms both;
+      image-rendering: pixelated;
+    }
   }
 
   .copy {
@@ -109,25 +123,9 @@
     }
   }
 
-  .dx-stamp {
-    position: absolute;
-    width: 16cqh;
-    height: 16cqh;
-    right: 2cqh;
-    bottom: 2cqh;
-
-    font-size: 6cqh;
-    font-weight: bold;
-    color: white;
-
-    clip-path: inset(0 100% 0 0);
-    animation: dx-stamp-wipe 450ms steps(6, end) 900ms both;
-    image-rendering: pixelated;
-  }
-
   @keyframes dx-stamp-wipe {
     from {
-      clip-path: inset(0 100% 0 0);
+      clip-path: inset(0 0 0 100%);
     }
 
     to {
