@@ -13,9 +13,8 @@ function makeStaticAdapter() {
 		// these options are set automatically — see below
 		pages: 'build',
 		assets: 'build',
-		fallback: 'index.html',
 		precompress: false,
-		strict: false,
+		strict: true,
 	})
 }
 
@@ -29,6 +28,9 @@ export default defineConfig({
 			adapter,
 			paths: {
 				relative: true,
+			},
+			prerender: {
+				handleUnseenRoutes: 'ignore',
 			},
 		}),
 	],
