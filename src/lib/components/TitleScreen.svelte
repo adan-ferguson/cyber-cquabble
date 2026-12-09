@@ -85,7 +85,7 @@
       width: 16cqh;
       height: 16cqh;
       right: 2cqh;
-      bottom: 2cqh;
+      bottom: 0cqh;
 
       clip-path: inset(0 100% 0 0);
       animation: dx-stamp-wipe 450ms steps(6, end) 900ms both;
