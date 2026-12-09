@@ -29,9 +29,13 @@ export default defineConfig({
 			paths: {
 				relative: true,
 			},
-			prerender: {
-				handleUnseenRoutes: 'ignore',
-			},
+			prerender:
+				adapterType === 'static'
+					? {
+							entries: ['/'],
+							handleUnseenRoutes: 'ignore',
+						}
+					: undefined,
 		}),
 	],
 	test: {
