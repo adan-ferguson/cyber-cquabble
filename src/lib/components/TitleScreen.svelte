@@ -35,8 +35,8 @@
   {#if showText}
     <div class="copy">
       <p>EXTRA CQUABBLER EVERY <span class="crazy-text">{Consts.EXTRA_LIFE_EVERY} POINTS</span></p>
-      <p>WASD TO MOVE + J/K TO JUMP/SHOOT</p>
-      <p>OR ARROWS TO MOVE + Z/X TO JUMP/SHOOT</p>
+      <p>WASD TO MOVE. J/K TO JUMP/SHOOT</p>
+      <p>OR ARROWS TO MOVE. Z/X TO JUMP/SHOOT</p>
       <p>OR USE A CONTROLLER</p>
     </div>
     <div class="credits">Press Any Button To Start</div>
