@@ -1,5 +1,5 @@
 # Cyber Cquabble
-This was a Ludum Dare 60 entry made by me. See the itch.io page for more notes about the game, this readme will just have some info about the source code.
+This was a Ludum Dare 60 entry made by me. See the ldjam page below for more notes about the game, this readme will just have some info about the source code.
 
 Links:  
 [Deluxe Version](https://khananaphone.itch.io/cyber-cquabble) <-- Recommended  
