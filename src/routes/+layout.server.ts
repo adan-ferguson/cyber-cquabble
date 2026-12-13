@@ -1,2 +1,3 @@
-import { ADAPTER } from '$app/env/private'
-export const prerender = ADAPTER === 'static'
+import { RunConfigurations } from '#lib/scripts/runConfigurations.ts'
+
+export const prerender = RunConfigurations.getProps().adapter === 'static'
