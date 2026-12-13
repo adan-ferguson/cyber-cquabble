@@ -20,7 +20,7 @@ function makeVercelAdapter() {
 	return vercelAdapter()
 }
 export default defineConfig(({ mode }) => {
-	const modeProps = RunConfigurations.getProps(mode)
+	const modeProps = RunConfigurations.getPropsForMode(mode)
 	const adapter = modeProps.adapter === 'static' ? makeStaticAdapter() : makeVercelAdapter()
 	return {
 		plugins: [

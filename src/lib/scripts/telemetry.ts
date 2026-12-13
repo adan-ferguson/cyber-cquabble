@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import { browser } from '$app/env'
+import { RunConfigurations } from '#lib/scripts/runConfigurations.ts'
 
 const SUPABASE_URL = 'https://sfhqtpvzdykhgmxrdnbd.supabase.co'
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_pq6j9itvLtgIBJ_pJ-tEtQ_6fmexryP'
@@ -36,7 +37,7 @@ async function send(kind: string, properties: Record<string, unknown> = {}) {
 	}
 	const { error } = await client.from('game_events').insert({
 		kind,
-		source: 'not-sure',
+		source: RunConfigurations.getProps().telemetrySource,
 		session_id: sessionId,
 		properties,
 	})

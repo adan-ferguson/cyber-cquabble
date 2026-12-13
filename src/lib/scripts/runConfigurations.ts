@@ -9,13 +9,18 @@ const MODES: Record<string, Partial<RunConfigurationProps>> = {
 		adapter: 'vercel',
 	},
 	itchio: {
-		adapter: 'static',
 		sendTelemetry: true,
+	},
+	dev: {
+		sendTelemetry: false,
 	},
 }
 
 export const RunConfigurations = {
-	getProps(mode: string): RunConfigurationProps {
+	getProps() {
+		return RunConfigurations.getPropsForMode(import.meta.env.MODE ?? 'dev')
+	},
+	getPropsForMode(mode: string): RunConfigurationProps {
 		return {
 			adapter: 'static',
 			telemetrySource: mode,
