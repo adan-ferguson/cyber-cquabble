@@ -9,6 +9,7 @@ import Cutscene from '#lib/scripts/cutscenes/cutscene.ts'
 import { MusicPlayer } from '#lib/scripts/audio/musicPlayer.ts'
 import { GameOverController } from '#lib/scripts/gameOverController.ts'
 import { type CutsceneId, CutsceneRegistry } from '#lib/scripts/cutscenes/cutsceneRegistry.ts'
+import { Telemetry } from '#lib/scripts/telemetry.ts'
 
 export type PreWavePhase = {
 	kind: 'prewave'
@@ -155,6 +156,7 @@ export class GameController {
 		this.#initGame(wave)
 		MusicPlayer.unmute()
 		this.preWave()
+		Telemetry.gameStarted()
 	}
 	endGame() {
 		this.game?.endLevel()
@@ -241,6 +243,7 @@ export class GameController {
 			return true
 		} else if (game.wave === 30) {
 			this.#showCutscene(getLoop3Id(game)).then(() => {
+				Telemetry.gameCompleted(game.treasures.collectedCount)
 				this.setScreenPhase({
 					kind: 'victory',
 					game,
@@ -280,6 +283,7 @@ export class GameController {
 			}
 		})
 		game.playerDied.listen(() => {
+			Telemetry.playerDied(game.wave)
 			if (game.isAttractMode) {
 				this.endGame()
 			} else if (!game.lives) {
@@ -289,6 +293,7 @@ export class GameController {
 			}
 		})
 		game.waveCleared.listen((bonuses) => {
+			Telemetry.waveCompleted(game.wave, bonuses.treasureBonus > 0)
 			this.setScreenPhase({
 				kind: 'postwave',
 				wave: game.wave,
