@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import { PUBLIC_TELEMETRY_SOURCE } from '$app/env/public'
 
 const SUPABASE_URL = 'https://sfhqtpvzdykhgmxrdnbd.supabase.co'
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_pq6j9itvLtgIBJ_pJ-tEtQ_6fmexryP'
@@ -33,7 +34,7 @@ function send(kind: string, properties: Record<string, unknown> = {}) {
 	}
 	void client.from('game_events').insert({
 		kind,
-		source: telemetrySource,
+		source: PUBLIC_TELEMETRY_SOURCE,
 		session_id: sessionId,
 		properties,
 	})
