@@ -1,12 +1,15 @@
 import { createClient } from '@supabase/supabase-js'
 import { PUBLIC_TELEMETRY_SOURCE } from '$app/env/public'
+import { browser } from '$app/env'
 
 const SUPABASE_URL = 'https://sfhqtpvzdykhgmxrdnbd.supabase.co'
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_pq6j9itvLtgIBJ_pJ-tEtQ_6fmexryP'
 
-const sessionId = localStorage.getItem('telemetry-session') ?? crypto.randomUUID()
-
-localStorage.setItem('telemetry-session', sessionId)
+let sessionId = ''
+if (browser) {
+	sessionId = localStorage.getItem('telemetry-session') ?? crypto.randomUUID()
+	localStorage.setItem('telemetry-session', sessionId)
+}
 
 const client =
 	SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY
@@ -32,6 +35,7 @@ function send(kind: string, properties: Record<string, unknown> = {}) {
 	if (!client) {
 		return
 	}
+	debugger
 	void client.from('game_events').insert({
 		kind,
 		source: PUBLIC_TELEMETRY_SOURCE,

@@ -1,9 +1,9 @@
 import { defineConfig } from 'vitest/config'
-import { loadEnv } from 'vite'
 import { playwright } from '@vitest/browser-playwright'
 import { sveltekit } from '@sveltejs/kit/vite'
 import vercelAdapter from '@sveltejs/adapter-vercel'
 import staticAdapter from '@sveltejs/adapter-static'
+import { RunConfigurations } from '#lib/scripts/runConfigurations.ts'
 
 function makeStaticAdapter() {
 	return staticAdapter({
@@ -20,8 +20,8 @@ function makeVercelAdapter() {
 	return vercelAdapter()
 }
 export default defineConfig(({ mode }) => {
-	const env = loadEnv(mode, process.cwd(), '')
-	const adapter = env.ADAPTER === 'static' ? makeStaticAdapter() : makeVercelAdapter()
+	const modeProps = RunConfigurations.getProps(mode)
+	const adapter = modeProps.adapter === 'static' ? makeStaticAdapter() : makeVercelAdapter()
 	return {
 		plugins: [
 			sveltekit({
@@ -30,7 +30,7 @@ export default defineConfig(({ mode }) => {
 					relative: true,
 				},
 				prerender:
-					env.ADAPTER === 'static'
+					modeProps.adapter === 'static'
 						? {
 								entries: ['/'],
 								handleUnseenRoutes: 'ignore',
