@@ -1,3 +1,3 @@
-import { RunConfigurations } from '#lib/scripts/runConfigurations.ts'
+import { BuildProfiles } from '#lib/scripts/buildProfiles.ts'
 
-export const prerender = RunConfigurations.getProps().adapter === 'static'
+export const prerender = BuildProfiles.get().adapter === 'static'

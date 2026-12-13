@@ -3,7 +3,7 @@ import { playwright } from '@vitest/browser-playwright'
 import { sveltekit } from '@sveltejs/kit/vite'
 import vercelAdapter from '@sveltejs/adapter-vercel'
 import staticAdapter from '@sveltejs/adapter-static'
-import { RunConfigurations } from '#lib/scripts/runConfigurations.ts'
+import { BuildProfiles } from '#lib/scripts/buildProfiles.ts'
 
 function makeStaticAdapter() {
 	return staticAdapter({
@@ -20,7 +20,7 @@ function makeVercelAdapter() {
 	return vercelAdapter()
 }
 export default defineConfig(({ mode }) => {
-	const modeProps = RunConfigurations.getPropsForMode(mode)
+	const modeProps = BuildProfiles.getForMode(mode)
 	const adapter = modeProps.adapter === 'static' ? makeStaticAdapter() : makeVercelAdapter()
 	return {
 		plugins: [

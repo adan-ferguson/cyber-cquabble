@@ -1,10 +1,10 @@
-type RunConfigurationProps = {
+type BuildProfile = {
 	adapter: 'static' | 'vercel'
 	telemetrySource: string
 	sendTelemetry: boolean
 }
 
-const MODES: Record<string, Partial<RunConfigurationProps>> = {
+const MODES: Record<string, Partial<BuildProfile>> = {
 	vercel: {
 		adapter: 'vercel',
 	},
@@ -16,11 +16,11 @@ const MODES: Record<string, Partial<RunConfigurationProps>> = {
 	},
 }
 
-export const RunConfigurations = {
-	getProps() {
-		return RunConfigurations.getPropsForMode(import.meta.env.MODE ?? 'dev')
+export const BuildProfiles = {
+	get() {
+		return BuildProfiles.getForMode(import.meta.env.MODE ?? 'dev')
 	},
-	getPropsForMode(mode: string): RunConfigurationProps {
+	getForMode(mode: string): BuildProfile {
 		return {
 			adapter: 'static',
 			telemetrySource: mode,
