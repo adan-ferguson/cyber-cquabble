@@ -31,15 +31,19 @@ export const Telemetry = {
 	},
 }
 
-function send(kind: string, properties: Record<string, unknown> = {}) {
+async function send(kind: string, properties: Record<string, unknown> = {}) {
 	if (!client) {
 		return
 	}
-	debugger
-	void client.from('game_events').insert({
+	const { error } = await client.from('game_events').insert({
 		kind,
 		source: PUBLIC_TELEMETRY_SOURCE,
 		session_id: sessionId,
 		properties,
 	})
+	if (error) {
+		console.error('Telemetry insert failed:', error)
+	} else {
+		console.log('Telemetry sent:', kind)
+	}
 }
