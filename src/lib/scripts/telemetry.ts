@@ -5,10 +5,14 @@ import { BuildProfiles } from '#lib/scripts/buildProfiles.ts'
 const SUPABASE_URL = 'https://sfhqtpvzdykhgmxrdnbd.supabase.co'
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_pq6j9itvLtgIBJ_pJ-tEtQ_6fmexryP'
 
-let sessionId = ''
+let sessionId: string = crypto.randomUUID()
 if (browser) {
-	sessionId = localStorage.getItem('telemetry-session') ?? crypto.randomUUID()
-	localStorage.setItem('telemetry-session', sessionId)
+	try {
+		sessionId = localStorage.getItem('telemetry-session') ?? sessionId
+		localStorage.setItem('telemetry-session', sessionId)
+	} catch (error) {
+		console.warn('Persistent telemetry session unavailable', error)
+	}
 }
 
 const client =
